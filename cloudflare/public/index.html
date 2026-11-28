@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Job Site Schedule</title>
+<title>Project Coordinator Dashboard</title>
 <meta name="robots" content="noindex">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -56,6 +56,7 @@ img { max-width: 100%; }
   --tour: #6c3ad1;
   --class: #0e7490;
   --vglyph: #ffffff;
+  --mile: #b7791f;
   --insp-silver: #c9ced5;
   --insp-rim: #8e959e;
   --insp-pass: #1e9a4b;
@@ -67,14 +68,14 @@ img { max-width: 100%; }
   :root:not([data-theme="light"]) {
     --bg: #12171d; --surface: #1a2129; --surface-2: #202832; --ink: #e6ebf0; --muted: #9aa7b4; --line: #303a46;
     --accent: #6f95ff; --accent-ink: #0d1420; --danger: #f07a62; --warn: #e6a640; --ok: #5fc38a; --scrim: rgba(0,0,0,.6);
-    --t-appliances: #a99be0; --t-exterior: #c9b48d; --t-cabinets: #9cc95a; --t-demolition: #a5abb6; --t-drywall: #bb9be0; --t-electrical: #e8c440; --t-flooring: #d49a63; --t-framing: #e9954a; --t-hvac: #45c4c0; --t-inspection: #dfe5ec; --t-insulation: #ec8fb2; --t-masonry: #e07a66; --t-cleaning: #6fd0a8; --t-landscape: #80c766; --t-painting: #97a6f2; --t-plumbing: #63a8ec; --t-punchout: #de86d8; --t-roofing: #8fb0c6; --t-safety: #f2876a; --t-trim: #d7b158; --t-windows: #6cc6f2; --t-other: #b8b0c2; --tour: #a684f2; --class: #3bb6d3; --vglyph: #12171d;
+    --t-appliances: #a99be0; --t-exterior: #c9b48d; --t-cabinets: #9cc95a; --t-demolition: #a5abb6; --t-drywall: #bb9be0; --t-electrical: #e8c440; --t-flooring: #d49a63; --t-framing: #e9954a; --t-hvac: #45c4c0; --t-inspection: #dfe5ec; --t-insulation: #ec8fb2; --t-masonry: #e07a66; --t-cleaning: #6fd0a8; --t-landscape: #80c766; --t-painting: #97a6f2; --t-plumbing: #63a8ec; --t-punchout: #de86d8; --t-roofing: #8fb0c6; --t-safety: #f2876a; --t-trim: #d7b158; --t-windows: #6cc6f2; --t-other: #b8b0c2; --mile: #e0a440; --tour: #a684f2; --class: #3bb6d3; --vglyph: #12171d;
     color-scheme: dark;
   }
 }
 :root[data-theme="dark"] {
   --bg: #12171d; --surface: #1a2129; --surface-2: #202832; --ink: #e6ebf0; --muted: #9aa7b4; --line: #303a46;
   --accent: #6f95ff; --accent-ink: #0d1420; --danger: #f07a62; --warn: #e6a640; --ok: #5fc38a; --scrim: rgba(0,0,0,.6);
-  --t-appliances: #a99be0; --t-exterior: #c9b48d; --t-cabinets: #9cc95a; --t-demolition: #a5abb6; --t-drywall: #bb9be0; --t-electrical: #e8c440; --t-flooring: #d49a63; --t-framing: #e9954a; --t-hvac: #45c4c0; --t-inspection: #dfe5ec; --t-insulation: #ec8fb2; --t-masonry: #e07a66; --t-cleaning: #6fd0a8; --t-landscape: #80c766; --t-painting: #97a6f2; --t-plumbing: #63a8ec; --t-punchout: #de86d8; --t-roofing: #8fb0c6; --t-safety: #f2876a; --t-trim: #d7b158; --t-windows: #6cc6f2; --t-other: #b8b0c2; --tour: #a684f2; --class: #3bb6d3; --vglyph: #12171d;
+  --t-appliances: #a99be0; --t-exterior: #c9b48d; --t-cabinets: #9cc95a; --t-demolition: #a5abb6; --t-drywall: #bb9be0; --t-electrical: #e8c440; --t-flooring: #d49a63; --t-framing: #e9954a; --t-hvac: #45c4c0; --t-inspection: #dfe5ec; --t-insulation: #ec8fb2; --t-masonry: #e07a66; --t-cleaning: #6fd0a8; --t-landscape: #80c766; --t-painting: #97a6f2; --t-plumbing: #63a8ec; --t-punchout: #de86d8; --t-roofing: #8fb0c6; --t-safety: #f2876a; --t-trim: #d7b158; --t-windows: #6cc6f2; --t-other: #b8b0c2; --mile: #e0a440; --tour: #a684f2; --class: #3bb6d3; --vglyph: #12171d;
   color-scheme: dark;
 }
 
@@ -266,9 +267,10 @@ button { cursor: pointer; }
 .bar .ttl { overflow: hidden; text-overflow: ellipsis; min-width: 0; }
 .bar.cl { border-top-left-radius: 0; border-bottom-left-radius: 0; margin-left: 0; border-left-style: dashed; }
 .bar.cr { border-top-right-radius: 0; border-bottom-right-radius: 0; margin-right: 0; border-right-style: dashed; }
-.bar.st-done { opacity: .5; }
-.bar.st-done .ttl { text-decoration: line-through; }
-.bar.st-delayed { border-color: var(--danger); background-image: repeating-linear-gradient(135deg, transparent 0 5px, color-mix(in srgb, var(--danger) 20%, transparent) 5px 8px); }
+.bar.st-checked { opacity: .5; }
+.bar.st-checked .ttl { text-decoration: line-through; }
+.bar.st-draft { border-style: dashed; background: var(--surface); }
+.bar.st-hold { border-color: var(--danger); background-image: repeating-linear-gradient(135deg, transparent 0 5px, color-mix(in srgb, var(--danger) 20%, transparent) 5px 8px); }
 .bar .live { width: 6px; height: 6px; border-radius: 50%; background: currentColor; flex: none; }
 .bar .tags, .card-tags { display: inline-flex; gap: 3px; flex: none; }
 .tag { font-family: var(--f-mono); font-size: 9px; font-weight: 600; letter-spacing: .03em; padding: 0 3px; border-radius: 3px; line-height: 1.45; background: var(--ink); color: var(--bg); }
@@ -360,19 +362,25 @@ button { cursor: pointer; }
 .card { position: relative; border: 1px solid var(--line); border-radius: 9px; padding: 10px 12px 10px 14px; display: grid; gap: 6px; background: var(--surface); cursor: pointer; min-width: 0; overflow: hidden; }
 .card::before { content: ""; position: absolute; inset: 0 auto 0 0; width: 4px; background: var(--t); }
 .card:hover { border-color: var(--muted); }
-.card.st-done { opacity: .7; }
+.card.st-checked { opacity: .75; }
+.card.st-draft { border-style: dashed; }
 .card-top { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
 .chip { display: inline-flex; align-items: center; gap: 5px; font-size: 11.5px; font-weight: 600; border-radius: 5px; padding: 2px 7px; border: 1px solid var(--line); max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .chip.trade { background: color-mix(in srgb, var(--t) 15%, var(--surface)); color: color-mix(in srgb, var(--t) 65%, var(--ink)); border-color: color-mix(in srgb, var(--t) 40%, transparent); }
 .chip .code { font-family: var(--f-mono); font-size: 10px; }
 .chip.sub { background: var(--ink); color: var(--bg); border-color: var(--ink); }
 .pill { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: .06em; padding: 2px 7px; border-radius: 999px; margin-left: auto; }
-.pill.scheduled { color: var(--muted); background: var(--surface-2); }
+.pill.draft { color: var(--muted); background: var(--surface-2); border: 1px dashed var(--line); }
+.pill.ready { color: var(--ink); background: var(--surface-2); }
+.pill.assigned { color: var(--tour); background: color-mix(in srgb, var(--tour) 12%, var(--surface)); }
 .pill.progress { color: var(--accent); background: color-mix(in srgb, var(--accent) 13%, var(--surface)); }
-.pill.done { color: var(--ok); background: color-mix(in srgb, var(--ok) 13%, var(--surface)); }
-.pill.delayed { color: var(--danger); background: color-mix(in srgb, var(--danger) 13%, var(--surface)); }
+.pill.hold { color: var(--danger); background: color-mix(in srgb, var(--danger) 13%, var(--surface)); }
+.pill.closed { color: var(--warn); background: color-mix(in srgb, var(--warn) 15%, var(--surface)); }
+.pill.checked { color: var(--ok); background: color-mix(in srgb, var(--ok) 13%, var(--surface)); }
+.wo-acts { display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
+.wo-acts .btn { height: 30px; padding: 0 10px; font-size: 12.5px; }
 .card-title { font-weight: 600; font-size: 14.5px; overflow-wrap: anywhere; }
-.st-done .card-title { text-decoration: line-through; }
+.st-checked .card-title { text-decoration: line-through; }
 .card-meta { font-size: 12.5px; color: var(--muted); overflow-wrap: anywhere; }
 .late { color: var(--danger); font-weight: 600; }
 .card-sub { font-size: 12.5px; color: var(--muted); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; overflow-wrap: anywhere; }
@@ -467,6 +475,36 @@ button { cursor: pointer; }
 .banner { display: flex; gap: 10px; align-items: center; justify-content: space-between; flex-wrap: wrap; }
 .banner.info { border-color: var(--line); background: var(--surface); }
 .import-box { display: grid; gap: 8px; padding: 12px; border: 1px dashed var(--line); border-radius: 8px; }
+
+/* role home views */
+.focus { margin: 10px 0 12px; border: 1px solid var(--line); border-radius: 12px; padding: 12px; background: var(--surface); }
+.focus-h h2 { margin: 0; font-size: 1.05rem; }
+.focus-h p { margin: 2px 0 10px; }
+.fgrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 10px; }
+.fgroup { border: 1px solid var(--line); border-radius: 10px; padding: 10px; min-width: 0; }
+.fgroup.alert { border-color: var(--danger); }
+.fg-h { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 6px; }
+.fg-h h3 { margin: 0; font-size: .95rem; }
+.fg-n { font-size: .8rem; font-weight: 700; padding: 1px 8px; border-radius: 999px; background: var(--line); }
+.fgroup.alert .fg-n { background: var(--danger); color: #fff; }
+.fg-list { display: flex; flex-direction: column; gap: 6px; }
+.frow { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; padding: 6px 8px; border-radius: 8px; background: var(--surface-2); cursor: pointer; }
+.frow:focus-visible { outline: 2px solid var(--accent); }
+.fr-main { flex: 1 1 160px; min-width: 0; display: flex; flex-direction: column; }
+.fr-main b { overflow-wrap: anywhere; }
+.frow .wo-acts { margin-left: auto; }
+.hud { margin: 0; padding-left: 18px; line-height: 1.6; }
+.linkbtn { background: none; border: 0; color: var(--accent); cursor: pointer; padding: 6px 0 0; font: inherit; text-decoration: underline; }
+.mrow.mile-row { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) auto auto; gap: 8px; align-items: center; margin-bottom: 6px; }
+@media (max-width: 640px) { .mrow.mile-row { grid-template-columns: 1fr 1fr; } .fgrid { grid-template-columns: minmax(0, 1fr); } }
+.rv3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+table.mini { width: 100%; border-collapse: collapse; font-size: .9rem; margin-bottom: 8px; }
+table.mini th, table.mini td { text-align: left; padding: 4px 6px; border-bottom: 1px solid var(--line); }
+table.mini td:not(:first-child), table.mini th:not(:first-child) { text-align: right; }
+table.mini tr.neg td:last-child { color: var(--danger); font-weight: 700; }
+.fgroup textarea { width: 100%; margin-top: 6px; }
+.fgroup .lbl { display: block; margin-top: 6px; font-weight: 600; font-size: .85rem; }
+@media (max-width: 640px) { .rv3 { grid-template-columns: minmax(0, 1fr); } }
 </style>
 </head>
 <body>
@@ -475,16 +513,18 @@ button { cursor: pointer; }
   <header class="top">
     <div class="brand-row">
       <div class="brand">
-        <h1>Job Site Schedule</h1>
-        <p>Shared work calendar for the project coordinator, site lead and subs</p>
+        <h1>Project Coordinator Dashboard</h1>
+        <p>Appalachian Field Services · Work Orders, schedule, materials and Budget vs. Actuals</p>
       </div>
       <div class="controls">
         <span class="who" id="who" hidden></span>
         <button class="btn" id="btn-lock" type="button" hidden>Unlock editing</button>
+        <button class="btn" id="btn-lang" type="button" data-noes></button>
         <button class="btn" id="btn-export" type="button">Export</button>
         <button class="btn" id="btn-stats" type="button">Stats</button>
+        <button class="btn" id="btn-reviews" type="button">Reviews</button>
         <button class="btn" id="btn-projects" type="button">Projects</button>
-        <button class="btn primary" id="btn-add" type="button">+ Add work</button>
+        <button class="btn primary" id="btn-add" type="button">+ Work Order</button>
       </div>
     </div>
     <div class="controls">
@@ -495,9 +535,11 @@ button { cursor: pointer; }
         <span class="period" id="period"></span>
       </div>
       <span class="spacer"></span>
-      <select class="select" id="f-coord" aria-label="Filter by coordinator"></select>
+      <select class="select" id="f-role" aria-label="View as"></select>
+      <select class="select" id="f-person" aria-label="Whose work" hidden></select>
+      <select class="select" id="f-coord" aria-label="Filter by CPC"></select>
       <select class="select" id="f-project" aria-label="Filter by project"></select>
-      <select class="select" id="f-trade" aria-label="Filter by category"></select>
+      <select class="select" id="f-trade" aria-label="Filter by BvA code"></select>
       <select class="select" id="f-flag" aria-label="Filter by observed or media"></select>
       <div class="seg" role="group" aria-label="View">
         <button type="button" id="v-month" aria-pressed="true">Month</button>
@@ -507,6 +549,7 @@ button { cursor: pointer; }
   </header>
   <div id="banner" hidden class="banner"><span id="banner-msg"></span><button class="btn" id="banner-btn" type="button" hidden>Unlock editing</button></div>
   <section class="stats" id="stats" aria-label="Needs attention"></section>
+  <section class="focus" id="focus" aria-label="Your view" hidden></section>
   <details class="keybox" id="keybox">
     <summary><span class="key-title">Key</span><span class="key-hint">Colors, dots and tags on the calendar</span></summary>
     <div class="legend" id="legend"></div>
@@ -548,16 +591,30 @@ button { cursor: pointer; }
   const INSP_TYPES = [["framing", "Framing"], ["elec_rough", "Electric rough-in"], ["hvac_rough", "HVAC rough-in"], ["plumb_rough", "Plumbing rough-in"], ["insulation", "Insulation"], ["elec_final", "Electric final"], ["hvac_final", "HVAC final"], ["plumb_final", "Plumbing final"], ["building_final", "Building final"]];
   const INSP_TYPE = Object.fromEntries(INSP_TYPES);
   const TRADE = Object.fromEntries(TRADES.map(([k, l, c]) => [k, { label: l, code: c }]));
-  const STATUSES = [["scheduled", "Scheduled"], ["progress", "In progress"], ["done", "Done"], ["delayed", "Delayed"]];
+  // Work Order chain: CPC + CPL draft it, CPL assigns it to a CTL, the CTL runs it and closes it out, the CPL checks quality.
+  const STATUSES = [["draft", "Draft (CPC + CPL preparing)"], ["ready", "Ready to assign"], ["assigned", "Assigned to CTL"], ["progress", "In progress"], ["hold", "On hold"], ["closed", "Closed out (needs CPL check)"], ["checked", "Checked by CPL"]];
   const STATUS = Object.fromEntries(STATUSES);
+  const PILL = { draft: "Draft", ready: "Ready", assigned: "Assigned", progress: "In progress", hold: "On hold", closed: "Needs check", checked: "Checked" };
+  // Older records used scheduled / done / delayed and a separate work-order checkbox.
+  function normalizeTask(t) {
+    if (!t || STATUS[t.status]) return t;
+    if (t.status === "done") t.status = "checked";
+    else if (t.status === "delayed") t.status = "hold";
+    else if (t.status === "progress") t.status = "progress";
+    else t.status = t.workOrder ? ((t.squadLeader || "").trim() ? "assigned" : "ready") : "draft";
+    return t;
+  }
   const INSPS = [["pending", "Pending"], ["pass", "Passed"], ["fail", "Failed"]];
   const INSP = Object.fromEntries(INSPS);
   const MATS = [["", "Not tracked"], ["needed", "Needed"], ["ordered", "Ordered"], ["delivered", "Delivered"]];
   const MAT = Object.fromEntries(MATS);
   const LANES = 3;
-  const MONTHS = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+  const LANG = recall("lang", "en") === "es" ? "es" : "en";
+  const LOC = LANG === "es" ? "es-US" : "en-US";
+  const MONTHS = LANG === "es" ? ["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"]
+    : ["January","February","March","April","May","June","July","August","September","October","November","December"];
   const MON = MONTHS.map(m => m.slice(0, 3));
-  const DOW = ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
+  const DOW = LANG === "es" ? ["dom","lun","mar","mié","jue","vie","sáb"] : ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
 
   // ---------- helpers ----------
   const $ = id => document.getElementById(id);
@@ -569,11 +626,11 @@ button { cursor: pointer; }
   const dayDiff = (a, b) => Math.round((Date.UTC(b.getFullYear(), b.getMonth(), b.getDate()) - Date.UTC(a.getFullYear(), a.getMonth(), a.getDate())) / 864e5);
   const todayIso = () => iso(new Date());
   const endOf = t => (t.end && t.end >= t.start) ? t.end : t.start;
-  const fmtShort = s => { const d = parse(s); return `${MON[d.getMonth()]} ${d.getDate()}`; };
-  const fmtDay = s => { const d = parse(s); return `${DOW[d.getDay()]}, ${MON[d.getMonth()]} ${d.getDate()}`; };
+  const fmtShort = s => { const d = parse(s); return LANG === "es" ? `${d.getDate()} ${MON[d.getMonth()]}` : `${MON[d.getMonth()]} ${d.getDate()}`; };
+  const fmtDay = s => { const d = parse(s); return LANG === "es" ? `${DOW[d.getDay()]}, ${d.getDate()} ${MON[d.getMonth()]}` : `${DOW[d.getDay()]}, ${MON[d.getMonth()]} ${d.getDate()}`; };
   const money = n => new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", maximumFractionDigits: n % 1 ? 2 : 0 }).format(n);
   const isLink = s => typeof s === "string" && /^https:\/\/\S+$/.test(s.trim());
-  const spanLabel = t => t.start === endOf(t) ? fmtDay(t.start) : `${fmtShort(t.start)} to ${fmtShort(endOf(t))}`;
+  const spanLabel = t => t.start === endOf(t) ? fmtDay(t.start) : `${fmtShort(t.start)} ${LANG === "es" ? "al" : "to"} ${fmtShort(endOf(t))}`;
   const isInsp = t => t.trade === "inspection";
   const INSP_ICON = {
     pass: '<path d="M6.2 10.4l2.6 2.6 5-5.6" fill="none" stroke="var(--insp-pass)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>',
@@ -611,12 +668,13 @@ button { cursor: pointer; }
     el.innerHTML = '<svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="9" fill="var(--insp-silver)" stroke="var(--insp-rim)" stroke-width="1.2"/>' + INSP_ICON[r] + '</svg>';
     return el;
   }
-  const isDone = t => t.status === "done" || (isInsp(t) && t.inspResult === "pass");
+  const isDone = t => isInsp(t) ? t.inspResult === "pass" : (t.status === "closed" || t.status === "checked");
   const satisfied = isDone;
-  const effSt = t => { if (isInsp(t)) { if (t.inspResult === "pass") return "done"; if (t.inspResult === "fail") return "delayed"; } return STATUS[t.status] ? t.status : "scheduled"; };
-  const depState = x => isInsp(x) ? "Inspection " + (INSP[x.inspResult] || "Pending").toLowerCase() : (STATUS[x.status] || "Scheduled");
+  const effSt = t => { if (isInsp(t)) return t.inspResult === "pass" ? "checked" : t.inspResult === "fail" ? "hold" : "ready"; return STATUS[t.status] ? t.status : "draft"; };
+  const depState = x => isInsp(x) ? "Inspection " + (INSP[x.inspResult] || "Pending").toLowerCase() : (PILL[x.status] || "Draft");
   const waitingOn = t => (Array.isArray(t.dependsOn) ? t.dependsOn : []).map(id => S.tasks.get(id)).filter(x => x && !satisfied(x));
-  const needsWO = t => !isInsp(t) && !t.workOrder && !isDone(t);
+  const needsWO = t => !isInsp(t) && effSt(t) === "draft";
+  const needsCheck = t => !isInsp(t) && t.status === "closed";
   const LINE_ST = [["needed", "Needed"], ["ordered", "Ordered"], ["delivered", "Delivered"]];
   const matList = t => Array.isArray(t.materialsList) ? t.materialsList.filter(m => m && m.name)
     : (t.materials ? String(t.materials).split(/\n+/).map(x => x.trim()).filter(Boolean).map(name => ({ name, qty: "", status: t.matStatus || "needed", date: t.matDate || "" })) : []);
@@ -659,18 +717,21 @@ button { cursor: pointer; }
   // ---------- state ----------
   const S = {
     db: null, auth: null, uid: null, me: recall("name", ""), canWrite: false, unavailable: false, ready: false,
-    projects: new Map(), tasks: new Map(), logs: new Map(), downloads: null,
+    projects: new Map(), tasks: new Map(), logs: new Map(), reviews: new Map(), downloads: null,
     loadedP: false, loadedT: false, loadedL: false, slow: false,
     view: recall("view", "month"),
     project: recall("project", "all"),
     coord: recall("coord", "all"),
     trade: recall("trade", "all"),
     flag: recall("flag", "all"),
+    role: recall("role", "all"),
+    rolePerson: recall("rolePerson", ""),
     cursor: new Date(),
     sheetRefresh: null
   };
   if (!["month", "week"].includes(S.view)) S.view = "month";
 
+  const projLabel = p => (p && p.jobNumber ? `#${p.jobNumber} · ` : "") + ((p && p.name) || "Untitled project");
   const sortedProjects = () => [...S.projects.values()].sort((a, b) => (a.name || "").localeCompare(b.name || ""));
   const projCoord = id => ((S.projects.get(id) || {}).coordinator || "").trim();
   const coordinators = () => {
@@ -685,6 +746,7 @@ button { cursor: pointer; }
     coordMatch(t) &&
     (S.project === "all" || t.projectId === S.project) &&
     (S.trade === "all" || t.trade === S.trade) &&
+    personMatch(t) &&
     flagMatch(t));
   const FLAGS = [["all", "All work"], ["observed", "Observed: any"], ["tour", "Observed: Tour"], ["requity", "Observed: Class"], ["media", "Media requested"], ["arch", "Architect question: open"], ["archall", "Architect question: any"]];
   function flagMatch(t) {
@@ -730,27 +792,39 @@ button { cursor: pointer; }
 
   // ---------- header / filters ----------
   function renderFilters() {
-    const fc = $("f-coord"); fc.replaceChildren(h("option", { value: "all", text: "All coordinators" }));
+    const fc = $("f-coord"); fc.replaceChildren(h("option", { value: "all", text: "All CPCs" }));
     const cs = coordinators();
     for (const c of cs) fc.append(h("option", { value: c, text: c }));
-    if ([...S.projects.values()].some(p => !(p.coordinator || "").trim())) fc.append(h("option", { value: "__none", text: "No coordinator set" }));
+    if ([...S.projects.values()].some(p => !(p.coordinator || "").trim())) fc.append(h("option", { value: "__none", text: "No CPC set" }));
     if (S.coord !== "all" && S.coord !== "__none" && !cs.some(c => c.toLowerCase() === S.coord.toLowerCase()) && S.loadedP) S.coord = "all";
     fc.value = cs.find(c => c.toLowerCase() === S.coord.toLowerCase()) || S.coord;
     const fp = $("f-project"); fp.replaceChildren(h("option", { value: "all", text: S.coord === "all" ? "All projects" : "All their projects" }));
-    for (const p of sortedProjects().filter(p => coordMatchProj(p.id))) fp.append(h("option", { value: p.id, text: p.name || "Untitled project" }));
+    for (const p of sortedProjects().filter(p => coordMatchProj(p.id))) fp.append(h("option", { value: p.id, text: projLabel(p) }));
     if (S.project !== "all" && (!S.projects.has(S.project) || !coordMatchProj(S.project)) && S.loadedP) S.project = "all";
     fp.value = S.project;
-    const ft = $("f-trade"); ft.replaceChildren(h("option", { value: "all", text: "All categories" }));
+    const ft = $("f-trade"); ft.replaceChildren(h("option", { value: "all", text: "All BvA codes" }));
     for (const [k, l] of TRADES) ft.append(h("option", { value: k, text: l }));
     ft.value = S.trade;
     const ff = $("f-flag"); ff.replaceChildren(...FLAGS.map(([v, l]) => h("option", { value: v, text: l })));
     if (!FLAGS.some(f => f[0] === S.flag)) S.flag = "all";
     ff.value = S.flag;
+    const fr = $("f-role"); fr.replaceChildren(...ROLES.map(([v, l]) => h("option", { value: v, text: v === "all" ? "View as: Everyone" : "View as: " + l })));
+    if (!ROLE[S.role]) S.role = "all";
+    fr.value = S.role;
+    const fpp = $("f-person");
+    fpp.hidden = !roleNeedsPerson(S.role);
+    if (!fpp.hidden) {
+      const ppl = rolePeople(S.role);
+      fpp.replaceChildren(h("option", { value: "", text: S.role === "sub" ? "All subcontractors" : "Everyone in this role" }), ...ppl.map(n => h("option", { value: n, text: n })));
+      if (S.rolePerson && !ppl.some(n => same(n, S.rolePerson)) && S.loadedT) S.rolePerson = "";
+      fpp.value = ppl.find(n => same(n, S.rolePerson)) || "";
+    }
     $("v-month").setAttribute("aria-pressed", S.view === "month");
     $("v-week").setAttribute("aria-pressed", S.view === "week");
     const [a, b] = range();
     $("period").textContent = S.view === "month"
       ? `${MONTHS[a.getMonth()]} ${a.getFullYear()}`
+      : LANG === "es" ? (a.getMonth() === b.getMonth() ? `${a.getDate()} al ${b.getDate()} de ${MONTHS[b.getMonth()]} de ${b.getFullYear()}` : `${a.getDate()} de ${MONTHS[a.getMonth()]} al ${b.getDate()} de ${MONTHS[b.getMonth()]} de ${b.getFullYear()}`)
       : (a.getMonth() === b.getMonth() ? `${MON[a.getMonth()]} ${a.getDate()} to ${b.getDate()}, ${b.getFullYear()}` : `${MON[a.getMonth()]} ${a.getDate()} to ${MON[b.getMonth()]} ${b.getDate()}, ${b.getFullYear()}`);
     $("btn-add").hidden = !S.canWrite;
   }
@@ -777,7 +851,7 @@ button { cursor: pointer; }
     const list = filtered();
     const overdue = list.filter(t => !isDone(t) && endOf(t) < today);
     const noWO = list.filter(t => needsWO(t) && t.start <= soon && endOf(t) >= today);
-    const active = list.filter(t => !isDone(t) && t.start <= today && endOf(t) >= today);
+    const active = list.filter(t => !isDone(t) && t.status !== "draft" && t.start <= today && endOf(t) >= today);
     const blocked = list.filter(t => !isDone(t) && t.start <= soon && waitingOn(t).length);
     const mats = list.filter(t => matLate(t));
     const archs = list.filter(t => archOpen(t));
@@ -791,7 +865,8 @@ button { cursor: pointer; }
     }, h("span", { class: "k", text: k }), h("span", { class: "v", text: v }), h("span", { class: "s", text: s }));
     $("stats").replaceChildren(
       stat("Past deadline", String(overdue.length), overdue.length ? "Not marked done" : "Nothing late", overdue.length ? "alert" : "", overdue.length ? overdue : null, "Past deadline"),
-      stat("Need a work order", String(noWO.length), "Starting within 14 days", noWO.length ? "warnish" : "", noWO.length ? noWO : null, "Needs a work order"),
+      stat("Drafts to finish", String(noWO.length), "Work Orders starting within 14 days", noWO.length ? "warnish" : "", noWO.length ? noWO : null, "Draft Work Orders"),
+      stat("Needs CPL check", String(list.filter(needsCheck).length), "Closed out by a CTL", list.filter(needsCheck).length ? "warnish" : "", list.filter(needsCheck).length ? list.filter(needsCheck) : null, "Waiting for the CPL quality check"),
       stat("Waiting on others", String(blocked.length), "Earlier work or inspection not done", blocked.length ? "warnish" : "", blocked.length ? blocked : null, "Waiting on other work"),
       stat("Materials not on site", String(mats.length), "Needed or ordered, work starts soon", mats.length ? "warnish" : "", mats.length ? mats : null, "Materials not delivered"),
       stat("Architect questions", String(archQCount), archQCount ? `Waiting on an answer · ${plural(archs.length, "job")}` : "None open", archs.length ? "alert" : "", archs.length ? archs : null, "Open architect questions"),
@@ -799,8 +874,9 @@ button { cursor: pointer; }
       stat(S.view === "month" ? "Budgeted this month" : "Budgeted this week", money(budget), `${inView.length} work item${inView.length === 1 ? "" : "s"} in view`, "", inView.length ? inView : null, S.view === "month" ? "This month" : "This week")
     );
     $("legend").replaceChildren(...TRADES.filter(([k]) => k !== "inspection").map(([k, l, c]) => h("span", { class: "t-" + k }, h("i"), `${c} ${l}`)),
+      h("span", null, milestoneDot(), "Milestone"), h("span", null, milestoneDot(null, { done: true }), "Milestone reached"),
       h("span", null, inspDot("pending"), "Inspection pending"), h("span", null, inspDot("pass"), "Passed"), h("span", null, inspDot("fail"), "Failed"),
-      h("span", null, "Dashed edge: continues"), h("span", null, "Striped: delayed"),
+      h("span", null, "Dashed edge: continues"), h("span", null, "Dashed outline: draft"), h("span", null, "Striped: on hold"), h("span", null, "Faded: checked by CPL"), h("span", null, h("b", { class: "nowo", style: "margin:0", text: "CHECK" }), " Needs CPL check"),
       h("span", null, visitDot("tour"), "Tour"), h("span", null, visitDot("req"), "Class"), h("span", null, h("b", { class: "tag media", text: "MEDIA" }), " Media requested"), h("span", null, h("b", { class: "tag warn", text: "WAIT" }), " Waiting on other work"), h("span", null, h("b", { class: "tag warn", text: "MAT" }), " Materials not delivered"), h("span", null, h("b", { class: "tag arch", text: "ARCH?" }), " Open architect question"), h("span", null, h("b", { class: "logmark", style: "margin:0", text: "LOG" }), " Daily log written"));
   }
 
@@ -828,12 +904,14 @@ button { cursor: pointer; }
           (() => { const ins = tasks.filter(t => isInsp(t) && t.start === di);
             const tours = tasks.filter(t => !isInsp(t) && t.obsTour && visitDate(t, "tour") === di);
             const classes = tasks.filter(t => !isInsp(t) && t.obsRequity && visitDate(t, "req") === di);
-            const total = ins.length + tours.length + classes.length;
+            const ms = milestonesOn(di);
+            const total = ins.length + tours.length + classes.length + ms.length;
             if (!total) return null;
             const rank = t => t.inspResult === "fail" ? 0 : t.inspResult === "pass" ? 2 : 1;
             ins.sort((a, b) => rank(a) - rank(b));
             return h("span", { class: "idots" },
               ins.map(t => inspDot(t.inspResult, `${t.title || "Inspection"}: ${INSP[t.inspResult] || "Pending"}${(S.projects.get(t.projectId) || {}).name ? " · " + S.projects.get(t.projectId).name : ""}`, () => openTaskForm(t), t)),
+              ms.map(([p, m]) => milestoneDot(p, m)),
               tours.map(t => visitDot("tour", t)), classes.map(t => visitDot("req", t)),
               total > 1 ? h("span", { class: "imore", title: `${total} inspections and visits`, text: `+${total - 1}` }) : null); })(),
           logsOn(di).length ? h("span", { class: "logmark", title: "Daily log written", text: "LOG" }) : null));
@@ -862,7 +940,8 @@ button { cursor: pointer; }
           h("span", { class: "code", text: tr.code }),
           h("span", { class: "ttl", text: t.title || "Untitled" }),
           tagEls(t).length ? h("span", { class: "tags" }, tagEls(t)) : null,
-          needsWO(t) ? h("span", { class: "nowo", title: "No work order yet", text: "WO?" }) : null
+          needsWO(t) ? h("span", { class: "nowo", title: "Work Order still a draft", text: "DRAFT" }) : null,
+          needsCheck(t) ? h("span", { class: "nowo", title: "Closed out by the CTL; waiting for the CPL quality check", text: "CHECK" }) : null
         ));
       }
       row.style.setProperty("--lanes", Math.max(LANES, laneEnd.length));
@@ -886,21 +965,13 @@ button { cursor: pointer; }
     const teamLine = (() => {
       const bits = [];
       if (subsOf(t).length) bits.push([ subsOf(t).length > 1 ? "Subs " : "Sub ", subsOf(t).join(", ") ]);
-      if (jobLead(t)) bits.push([ "Lead ", jobLead(t) ]);
-      if (t.squadLeader) bits.push([ "Squad ", t.squadLeader ]);
-      if (ws.length) bits.push([ "Workers ", ws.join(", ") ]);
+      if (jobLead(t)) bits.push([ "CPL ", jobLead(t) ]);
+      if (t.squadLeader) bits.push([ "CTL ", t.squadLeader ]);
+      if (ws.length) bits.push([ "CFAs ", ws.join(", ") ]);
       if (!bits.length) return null;
       return h("div", { class: "team" }, bits.flatMap(([k, v], i) => [i ? " · " : "", k, h("b", { text: v })]));
     })();
-    const wo = h("label", { class: "wo " + (t.workOrder ? "has" : "missing"), onclick: e => e.stopPropagation() },
-      h("input", {
-        type: "checkbox", checked: !!t.workOrder, disabled: !S.canWrite || !S.db, "aria-label": "Work order created",
-        onchange: async e => {
-          const v = e.target.checked;
-          const ok = await write(() => S.db.doc("tasks/" + t.id).update({ workOrder: v, ...stamp() }), v ? "Marked work order created" : "Work order unchecked");
-          if (!ok) e.target.checked = !v;
-        }
-      }), t.workOrder ? "Work order created" : "No work order yet");
+    const wo = woActions(t);
     return h("div", {
       class: `card t-${TRADE[t.trade] ? t.trade : "other"} st-${st}`, role: "button", tabindex: "0",
       onclick: () => openTaskForm(t), onkeydown: e => { if (e.key === "Enter") openTaskForm(t); }
@@ -912,12 +983,12 @@ button { cursor: pointer; }
         t.obsRequity ? h("span", { class: "chip obs", text: "Class" }) : null,
         t.media ? h("span", { class: "chip media", text: "Media requested" }) : null,
         archList(t).length ? h("span", { class: "chip arch" + (archOpen(t) ? "" : " ok"), text: archOpen(t) ? `${archOpenCount(t)} architect question${archOpenCount(t) === 1 ? "" : "s"} open` : "Architect answered" }) : null,
-        h("span", { class: "pill " + st, text: isInsp(t) ? "Inspection " + (INSP[t.inspResult] || "Pending").toLowerCase() : STATUS[st] })),
+        h("span", { class: "pill " + st, text: isInsp(t) ? "Inspection " + (INSP[t.inspResult] || "Pending").toLowerCase() : PILL[st] })),
       h("div", { class: "card-title", text: t.title || "Untitled work" }),
       teamLine,
       ((t.noteLog || []).length || (t.attachments || []).length) ? h("div", { class: "card-meta" },
         [(t.noteLog || []).length ? plural(t.noteLog.length, "team note") : "", (t.attachments || []).length ? plural(t.attachments.length, "file") : ""].filter(Boolean).join(" · ")) : null,
-      h("div", { class: "card-meta" }, (p && p.name) || "No project", " · ", spanLabel(t), overdue ? h("span", { class: "late", text: " · Past deadline" }) : null),
+      h("div", { class: "card-meta" }, p ? projLabel(p) : "No project", " · ", spanLabel(t), overdue ? h("span", { class: "late", text: " · Past deadline" }) : null),
       waits.length ? h("div", { class: "waitline" }, "Waiting on: " + waits.map(x => `${(TRADE[x.trade] || TRADE.other).code} ${x.title || "Untitled"} (${depState(x)})`).join("; ")) : null,
       (() => {
         const ml = matList(t); if (!ml.length) return null;
@@ -945,6 +1016,244 @@ button { cursor: pointer; }
         isInsp(t) ? h("span", { class: "hint", text: "Inspection" }) : wo)
     );
   }
+  // ---------- Work Order actions (the next step in the chain) ----------
+  function woActions(t) {
+    const wrap = h("div", { class: "wo-acts", onclick: e => e.stopPropagation() });
+    if (isInsp(t) || !S.canWrite || !S.db) {
+      if (!isInsp(t)) wrap.append(h("span", { class: "hint", text: STATUS[effSt(t)] }));
+      return wrap;
+    }
+    const set = (status, extra, msg) => write(() => S.db.doc("tasks/" + t.id).update({ status, ...(extra || {}), ...stamp() }), msg);
+    const btn = (label, fn, primary) => h("button", { class: "btn" + (primary ? " primary" : ""), type: "button", onclick: fn }, label);
+    switch (effSt(t)) {
+      case "draft": wrap.append(btn("Mark ready", () => set("ready", { workOrder: true }, "Ready to assign"), true)); break;
+      case "ready": wrap.append(btn("Assign to CTL", () => (t.squadLeader || "").trim() ? set("assigned", null, `Assigned to ${t.squadLeader}`) : openTaskForm(t), true)); break;
+      case "assigned": wrap.append(btn("Start", () => set("progress", null, "Work Order started"), true)); break;
+      case "progress": wrap.append(btn("Put on hold", () => set("hold", null, "On hold")), btn("Close out", () => openCloseOut(t), true)); break;
+      case "hold": wrap.append(btn("Resume", () => set("progress", null, "Work Order resumed"), true)); break;
+      case "closed": wrap.append(btn("Send back", () => openCheck(t, false)), btn("Check", () => openCheck(t, true), true)); break;
+      default: wrap.append(h("span", { class: "hint", text: t.checkedBy ? `Checked by ${t.checkedBy}` : "Checked" }));
+    }
+    return wrap;
+  }
+
+  // Upload files to R2 and return attachment records (used by close-out and team notes).
+  async function uploadFilesFor(t, files, progress) {
+    const added = [];
+    for (let i = 0; i < files.length; i++) {
+      const f = files[i];
+      if (progress) progress(`Uploading ${i + 1} of ${files.length}: ${f.name}…`);
+      const r = await apiCall(`files?task=${encodeURIComponent(t.id)}&name=${encodeURIComponent(f.name)}`, { method: "POST", headers: { "content-type": f.type || "application/octet-stream" }, body: f });
+      added.push({ key: r.key, name: f.name, size: f.size, type: f.type || "", by: S.me || "Someone", at: new Date().toISOString() });
+    }
+    return added;
+  }
+
+  // CTL close-out: what was done, site checks, and photos. Then it waits for the CPL quality check.
+  function openCloseOut(t) {
+    const done = h("textarea", { id: "co-done", rows: "4", placeholder: "What was completed, anything left open, and anything the CPL should look at" });
+    const checks = [["clean", "Site cleaned and secured"], ["tools", "Tools and equipment stored"], ["photos", "Progress photos taken"], ["safety", "No injuries or near misses (or reported)"]]
+      .map(([k, l]) => { const c = h("input", { type: "checkbox", id: "co-" + k }); c.dataset.k = k; return [c, h("label", { class: "check-row plain", for: "co-" + k }, c, l)]; });
+    const fileIn = h("input", { type: "file", id: "co-files", multiple: true, accept: "image/*,application/pdf", class: "visually-hidden" });
+    const pick = h("label", { for: "co-files", class: "btn" }, "Add photos");
+    const picked = h("span", { class: "hint", text: "No photos added" });
+    fileIn.addEventListener("change", () => { picked.textContent = fileIn.files.length ? `${fileIn.files.length} file${fileIn.files.length === 1 ? "" : "s"} ready to upload` : "No photos added"; });
+    const progress = h("span", { class: "hint", role: "status" });
+    const err = h("div", { class: "err", role: "alert" });
+    const go = h("button", { class: "btn primary", type: "button" }, "Close out Work Order");
+    go.addEventListener("click", async () => {
+      err.textContent = "";
+      const text = done.value.trim();
+      if (!text) { err.textContent = "Describe what was completed."; done.focus(); return; }
+      go.disabled = true;
+      try {
+        const files = [...fileIn.files];
+        const big = files.find(f => f.size > 25 * 1024 * 1024);
+        if (big) { err.textContent = `"${big.name}" is larger than 25 MB.`; go.disabled = false; return; }
+        const added = files.length ? await uploadFilesFor(t, files, m => { progress.textContent = m; }) : [];
+        const cur = S.tasks.get(t.id) || t;
+        const ticked = checks.filter(([c]) => c.checked).map(([c]) => c.dataset.k);
+        await S.db.doc("tasks/" + t.id).update({
+          status: "closed", closedBy: S.me || "Someone", closedAt: new Date().toISOString(), closeoutChecks: ticked,
+          noteLog: [...(cur.noteLog || []), { text: "Close-out: " + text, by: S.me || "Someone", at: new Date().toISOString(), kind: "closeout" }],
+          attachments: [...(cur.attachments || []), ...added], ...stamp()
+        });
+        closeSheet(); toast("Closed out. Waiting for the CPL quality check.");
+      } catch (e) { err.textContent = e.message || "Couldn't close out. Try again."; go.disabled = false; }
+    });
+    openSheet("Close out Work Order", h("div", { class: "sheet-b" },
+      h("div", { class: "hint", text: `${t.title || "Untitled"} · ${spanLabel(t)}` }),
+      field("What was completed", done, "co-done"),
+      h("div", { class: "field" }, h("span", { class: "lbl", text: "End-of-day checks" }), h("div", { class: "checks" }, checks.map(x => x[1]))),
+      h("div", { class: "field" }, h("span", { class: "lbl", text: "Photos" }), h("div", { class: "proj-actions" }, fileIn, pick, picked)),
+      progress, err),
+      h("div", { class: "sheet-f" }, h("button", { class: "btn", type: "button", onclick: closeSheet }, "Cancel"), go), null);
+  }
+
+  // CPL quality check: pass it, or send it back to the CTL with a reason.
+  function openCheck(t, pass) {
+    const note = h("textarea", { id: "ck-note", rows: "3", placeholder: pass ? "Optional: anything noted during the check" : "What needs to be fixed before it can pass" });
+    const err = h("div", { class: "err", role: "alert" });
+    const last = (t.noteLog || []).filter(n => n.kind === "closeout").slice(-1)[0];
+    const go = h("button", { class: "btn primary", type: "button" }, pass ? "Mark checked" : "Send back to CTL");
+    go.addEventListener("click", async () => {
+      const text = note.value.trim();
+      if (!pass && !text) { err.textContent = "Say what needs fixing."; note.focus(); return; }
+      const cur = S.tasks.get(t.id) || t;
+      const log = text ? [...(cur.noteLog || []), { text: (pass ? "Quality check: " : "Sent back: ") + text, by: S.me || "Someone", at: new Date().toISOString(), kind: pass ? "check" : "sendback" }] : (cur.noteLog || []);
+      const upd = pass ? { status: "checked", checkedBy: S.me || "Someone", checkedAt: new Date().toISOString(), noteLog: log } : { status: "progress", noteLog: log };
+      if (await write(() => S.db.doc("tasks/" + t.id).update({ ...upd, ...stamp() }), pass ? "Checked by CPL" : "Sent back to the CTL")) closeSheet();
+    });
+    openSheet(pass ? "CPL quality check" : "Send back to CTL", h("div", { class: "sheet-b" },
+      h("div", { class: "hint", text: `${t.title || "Untitled"} · closed out by ${personName(t.closedBy)}` }),
+      last ? h("div", { class: "nitem" }, h("div", { class: "ntext", text: last.text }), h("div", { class: "nmeta", text: personName(last.by) })) : null,
+      (t.closeoutChecks || []).length ? h("div", { class: "hint", text: "Checks done: " + t.closeoutChecks.length + " of 4" }) : null,
+      field(pass ? "Notes" : "What needs fixing", note, "ck-note"), err),
+      h("div", { class: "sheet-f" }, h("button", { class: "btn", type: "button", onclick: closeSheet }, "Cancel"), go), null);
+  }
+
+  // ---------- role home views ----------
+  const ROLES = [
+    ["all", "Everyone", ""],
+    ["cpc", "Project Coordinator (CPC)", "Systems steward: catch drift early, keep data clean, prepare CPL reviews."],
+    ["cpl", "Project Leader (CPL)", "Owns the project: assign Work Orders, get sites ready, check quality, manage risk."],
+    ["ctl", "Team Leader (CTL)", "Runs the day: huddle, do the Work Orders, close them out with photos and notes."],
+    ["cfa", "Field Associate (CFA)", "Your tasks for today and this week."],
+    ["arch", "Architect", "Questions from the field waiting on an answer."],
+    ["curr", "Curriculum Developer", "Classes, tours and media to capture for training."],
+    ["sub", "Subcontractor", "Your scheduled work and whether the site is ready for you."]
+  ];
+  const ROLE = Object.fromEntries(ROLES.map(([k, l, d]) => [k, { label: l, desc: d }]));
+  const rolePeople = r => {
+    const m = new Map(); const add = n => { n = (n || "").trim(); if (n && !m.has(n.toLowerCase())) m.set(n.toLowerCase(), n); };
+    for (const t of S.tasks.values()) {
+      if (r === "cpc") add(jobCoord(t)); if (r === "cpl") add(jobLead(t));
+      if (r === "ctl") add(t.squadLeader); if (r === "cfa") workersOf(t).forEach(add); if (r === "sub") subsOf(t).forEach(add);
+    }
+    if (r === "cpc" || r === "cpl") for (const p of S.projects.values()) add(r === "cpc" ? p.coordinator : p.lead);
+    return [...m.values()].sort((a, b) => a.localeCompare(b));
+  };
+  const same = (a, b) => (a || "").trim().toLowerCase() === (b || "").trim().toLowerCase();
+  // Does this Work Order belong to the person chosen in the role picker?
+  function personMatch(t) {
+    const n = S.rolePerson; if (!n || S.role === "all") return true;
+    switch (S.role) {
+      case "cpc": return same(jobCoord(t), n);
+      case "cpl": return same(jobLead(t), n);
+      case "ctl": return same(t.squadLeader, n);
+      case "cfa": return workersOf(t).some(x => same(x, n));
+      case "sub": return subsOf(t).some(x => same(x, n));
+      default: return true;
+    }
+  }
+  const roleNeedsPerson = r => ["cpc", "cpl", "ctl", "cfa", "sub"].includes(r);
+
+  function frow(t, extra) {
+    const tr = TRADE[t.trade] || TRADE.other, p = S.projects.get(t.projectId), st = effSt(t);
+    return h("div", { class: `frow t-${TRADE[t.trade] ? t.trade : "other"}`, role: "button", tabindex: "0", onclick: () => openTaskForm(t), onkeydown: e => { if (e.key === "Enter") openTaskForm(t); } },
+      h("span", { class: "chip trade" }, h("span", { class: "code", text: tr.code })),
+      h("div", { class: "fr-main" }, h("b", { text: t.title || "Untitled" }),
+        h("span", { class: "hint", text: [p ? projLabel(p) : "", spanLabel(t), extra || ""].filter(Boolean).join(" · ") })),
+      isInsp(t) ? h("span", { class: "pill " + st, text: "Inspection " + (INSP[t.inspResult] || "Pending").toLowerCase() }) : h("span", { class: "pill " + st, text: PILL[st] }),
+      woActions(t));
+  }
+  function fgroup(title, items, opts) {
+    opts = opts || {};
+    const list = items.slice(0, opts.max || 8);
+    return h("section", { class: "fgroup" + (items.length && opts.alert ? " alert" : "") },
+      h("div", { class: "fg-h" }, h("h3", { text: title }), h("span", { class: "fg-n", text: String(items.length) })),
+      opts.note ? h("p", { class: "hint", text: opts.note }) : null,
+      items.length ? h("div", { class: "fg-list" }, list.map(x => x instanceof Node ? x : frow(x.t || x, x.why))) : h("div", { class: "hint", text: opts.empty || "Nothing here." }),
+      items.length > list.length ? h("button", { class: "linkbtn", type: "button", onclick: () => openList(title, items.map(x => x.t || x).filter(x => x && x.id)) }, `See all ${items.length}`) : null);
+  }
+
+  function renderFocus() {
+    const box = $("focus");
+    const r = S.role;
+    if (!r || r === "all") { box.hidden = true; box.replaceChildren(); return; }
+    box.hidden = false;
+    const today = todayIso(), in3 = iso(addDays(new Date(), 3)), in7 = iso(addDays(new Date(), 7)), in14 = iso(addDays(new Date(), 14)), in30 = iso(addDays(new Date(), 30));
+    const all = [...S.tasks.values()].filter(t => validDate(t.start) && coordMatch(t) && (S.project === "all" || t.projectId === S.project) && personMatch(t));
+    const work = all.filter(t => !isInsp(t));
+    const projIds = new Set(all.map(t => t.projectId));
+    if (r === "cpc" || r === "cpl") for (const p of S.projects.values()) if (coordMatchProj(p.id) && (S.project === "all" || p.id === S.project) && (!S.rolePerson || same(r === "cpc" ? p.coordinator : p.lead, S.rolePerson))) projIds.add(p.id);
+    const projs = [...projIds].map(id => S.projects.get(id)).filter(Boolean).sort((a, b) => projLabel(a).localeCompare(projLabel(b)));
+    const why = (t, w) => ({ t, why: w });
+    const groups = [];
+
+    if (r === "cpc") {
+      groups.push(h("section", { class: "fgroup" }, h("div", { class: "fg-h" }, h("h3", { text: "CPL reviews" }), h("span", { class: "fg-n", text: String(projs.filter(p => reviewDue(p.id)).length) })),
+        h("p", { class: "hint", text: "Twice a week with each CPL: BvA, milestones, Work Orders to generate, revise or close, and risks." }),
+        projs.length ? h("div", { class: "fg-list" }, projs.map(p => reviewRow(p))) : h("div", { class: "hint", text: "No projects yet." })));
+      const over = work.filter(t => numOrNull(t.actualCost) != null && numOrNull(t.budget) != null && t.actualCost > t.budget).map(t => why(t, `over by ${money(t.actualCost - t.budget)}`));
+      const noBudget = work.filter(t => !isDone(t) && numOrNull(t.budget) == null && t.start <= in14).map(t => why(t, "no budget set"));
+      groups.push(fgroup("Budget drift", [...over, ...noBudget], { alert: over.length, empty: "No Work Orders over budget." }));
+      const late = work.filter(t => !isDone(t) && endOf(t) < today).map(t => why(t, "past deadline"));
+      const slipped = work.filter(t => (t.history || []).some(e => e.kind === "dates" && e.type === "delay" && (e.at || "").slice(0, 10) >= iso(addDays(new Date(), -14)))).map(t => why(t, "delayed in the last 2 weeks"));
+      groups.push(fgroup("Schedule compression", [...late, ...slipped.filter(x => !late.some(l => l.t.id === x.t.id))], { alert: late.length, empty: "Nothing late or slipping." }));
+      const noPhotos = work.filter(t => (t.status === "closed" || t.status === "checked") && !(t.attachments || []).some(f => /^image\//.test(f.type || ""))).map(t => why(t, "closed with no photos"));
+      const drafts = work.filter(t => t.status === "draft" && t.start <= in7).map(t => why(t, "still a draft"));
+      const logGaps = projs.filter(p => work.some(t => t.projectId === p.id && t.start <= iso(addDays(new Date(), -1)) && endOf(t) >= iso(addDays(new Date(), -1)) && !isDone(t)) && !S.logs.has(logId(p.id, iso(addDays(new Date(), -1)))))
+        .map(p => h("div", { class: "frow" }, h("div", { class: "fr-main" }, h("b", { text: projLabel(p) }), h("span", { class: "hint", text: "No daily log for yesterday" })), S.canWrite ? h("button", { class: "btn", type: "button", onclick: () => openLogForm(p.id, iso(addDays(new Date(), -1))) }, "Write log") : null));
+      groups.push(fgroup("Documentation gaps", [...drafts, ...noPhotos, ...logGaps], { empty: "Data looks complete." }));
+      const waiting = work.filter(t => !isDone(t) && t.start <= in14 && waitingOn(t).length).map(t => why(t, "waiting on other work"));
+      const mats = work.filter(matLate).map(t => why(t, "materials not on site"));
+      const arch = work.filter(archOpen).map(t => why(t, `${archOpenCount(t)} architect question${archOpenCount(t) === 1 ? "" : "s"} open`));
+      groups.push(fgroup("Bottlenecks", [...waiting, ...mats, ...arch], { empty: "No bottlenecks." }));
+    } else if (r === "cpl") {
+      groups.push(fgroup("Assign to a CTL", work.filter(t => (t.status === "ready" || t.status === "draft") && t.start <= in3).map(t => why(t, t.status === "draft" ? "finish the draft with the CPC" : (t.squadLeader ? `CTL: ${t.squadLeader}` : "no CTL picked"))), { empty: "Nothing waiting to be assigned in the next 3 days." }));
+      const subsSoon = work.filter(t => t.crew === "sub" && !isDone(t) && t.start >= today && t.start <= in7).map(t => {
+        const issues = [matLate(t) ? "materials" : "", waitingOn(t).length ? "waiting on earlier work" : "", archOpen(t) ? "architect question" : ""].filter(Boolean);
+        return why(t, `${subsOf(t).join(", ") || "sub"} · ${issues.length ? "not ready: " + issues.join(", ") : "site ready"}`);
+      });
+      groups.push(fgroup("Site ready before subs arrive", subsSoon, { note: "Subcontractor Work Orders in the next 7 days.", empty: "No subcontractors scheduled this week." }));
+      groups.push(fgroup("Quality checks", work.filter(needsCheck).map(t => why(t, `closed out by ${personName(t.closedBy)}`)), { alert: true, empty: "Nothing waiting for your check." }));
+      const risks = [...work.filter(t => t.status === "hold").map(t => why(t, "on hold")), ...work.filter(t => !isDone(t) && endOf(t) < today).map(t => why(t, "past deadline")),
+        ...all.filter(t => isInsp(t) && t.inspResult === "fail").map(t => why(t, "inspection failed"))];
+      groups.push(fgroup("Risks", risks, { alert: true, empty: "No open risks." }));
+      groups.push(fgroup("Upcoming inspections", all.filter(t => isInsp(t) && t.inspResult !== "pass" && t.start >= today && t.start <= in14), { empty: "No inspections in the next 2 weeks." }));
+    } else if (r === "ctl" || r === "cfa") {
+      const mine = work.filter(t => t.status !== "draft");
+      const todays = mine.filter(t => t.start <= today && endOf(t) >= today && !isDone(t));
+      const lateClose = r === "ctl" ? mine.filter(t => t.status === "progress" && endOf(t) < today) : [];
+      groups.push(h("section", { class: "fgroup huddle" }, h("div", { class: "fg-h" }, h("h3", { text: r === "ctl" ? "Start-of-day huddle" : "Before you start" })),
+        h("ul", { class: "hud" }, (r === "ctl" ? ["Today's Work Orders and their order", "Hazards, PPE and lead-safe practices", "Who does which task", "Materials and tools on hand"]
+          : ["Wear your PPE", "Ask when something is unclear", "Tell your CTL when you finish or find a problem", "Clean and store tools at the end of the day"]).map(x => h("li", { text: x })))));
+      groups.push(fgroup("Today", todays.map(t => why(t, [t.squadLeader ? "CTL " + t.squadLeader : "", (S.projects.get(t.projectId) || {}).address || ""].filter(Boolean).join(" · "))), { max: 12, empty: S.rolePerson ? "Nothing scheduled today." : "Pick your name above to see your Work Orders." }));
+      if (r === "ctl") groups.push(fgroup("Close out", lateClose.map(t => why(t, "past its end date, still open")), { alert: true, empty: "Nothing waiting for close-out." }));
+      groups.push(fgroup("Next 7 days", mine.filter(t => t.start > today && t.start <= in7).map(t => why(t, "")), { empty: "Nothing else this week." }));
+      if (r === "ctl" && S.canWrite) {
+        const ps = [...new Set(todays.map(t => t.projectId))].map(id => S.projects.get(id)).filter(Boolean);
+        if (ps.length) groups.push(h("section", { class: "fgroup" }, h("div", { class: "fg-h" }, h("h3", { text: "Daily log" })),
+          h("div", { class: "fg-list" }, ps.map(p => h("div", { class: "frow" }, h("div", { class: "fr-main" }, h("b", { text: projLabel(p) }), h("span", { class: "hint", text: S.logs.has(logId(p.id, today)) ? "Written today" : "Due by end of day" })),
+            h("button", { class: "btn" + (S.logs.has(logId(p.id, today)) ? "" : " primary"), type: "button", onclick: () => openLogForm(p.id, today) }, S.logs.has(logId(p.id, today)) ? "Open log" : "Write log"))))));
+      }
+    } else if (r === "arch") {
+      const qs = work.flatMap(t => archList(t).map((q, i) => ({ t, q, i }))).filter(x => !(x.q.a || "").trim());
+      groups.push(fgroup("Open questions", qs.map(({ t, q }) => h("div", { class: "frow", role: "button", tabindex: "0", onclick: () => openTaskForm(t) },
+        h("div", { class: "fr-main" }, h("b", { text: q.q }), h("span", { class: "hint", text: `${t.title || "Untitled"} · ${projLabel(S.projects.get(t.projectId))} · ${spanLabel(t)}` })),
+        h("button", { class: "btn primary", type: "button", onclick: e => { e.stopPropagation(); openTaskForm(t); } }, "Answer"))), { alert: true, max: 20, empty: "No open questions." }));
+      const answered = work.flatMap(t => archList(t).filter(q => (q.a || "").trim() && q.answeredAt && q.answeredAt >= iso(addDays(new Date(), -30))).map(q => ({ t, q })));
+      groups.push(fgroup("Answered in the last 30 days", answered.map(({ t, q }) => h("div", { class: "frow", role: "button", tabindex: "0", onclick: () => openTaskForm(t) },
+        h("div", { class: "fr-main" }, h("b", { text: q.q }), h("span", { class: "hint", text: `${q.a} · ${fmtShort(q.answeredAt)}` })))), { empty: "Nothing answered recently." }));
+    } else if (r === "curr") {
+      const visits = work.flatMap(t => [t.obsRequity ? { t, k: "req", d: visitDate(t, "req") } : null, t.obsTour ? { t, k: "tour", d: visitDate(t, "tour") } : null]).filter(x => x && x.d >= today && x.d <= in30).sort((a, b) => a.d.localeCompare(b.d));
+      groups.push(fgroup("Classes and tours (next 30 days)", visits.map(({ t, k, d }) => why(t, `${VISIT[k].label} ${fmtShort(d)}${t[k + "Time"] ? " " + fmtTime(t[k + "Time"]) : ""}${t[k + "Who"] ? " · " + t[k + "Who"] : ""}`)), { max: 12, empty: "No visits scheduled." }));
+      groups.push(fgroup("Media requested, not delivered", work.filter(t => t.media && !isLink(t.mediaLink)).map(t => why(t, t.mediaWhat || "capture requested")), { alert: true, empty: "All requested media is in." }));
+      groups.push(fgroup("Recent close-outs with photos", work.filter(t => (t.status === "closed" || t.status === "checked") && (t.attachments || []).some(f => /^image\//.test(f.type || "")) && (t.closedAt || "") >= iso(addDays(new Date(), -14))).map(t => why(t, `${(t.attachments || []).length} file${(t.attachments || []).length === 1 ? "" : "s"}`)), { note: "Possible training material from the last 2 weeks.", empty: "None in the last 2 weeks." }));
+    } else if (r === "sub") {
+      const mine = work.filter(t => !isDone(t) && endOf(t) >= today && t.status !== "draft");
+      groups.push(fgroup("Your Work Orders", mine.map(t => {
+        const issues = [matLate(t) ? "materials not on site" : "", waitingOn(t).length ? "waiting on earlier work" : ""].filter(Boolean);
+        return why(t, issues.length ? "Site not ready: " + issues.join(", ") : "Site ready");
+      }), { max: 12, empty: S.rolePerson ? "Nothing scheduled for you." : "Pick your company above to see your Work Orders." }));
+      groups.push(fgroup("Inspections for your work", all.filter(t => isInsp(t) && t.inspResult !== "pass" && t.start >= today && t.start <= in30), { empty: "None scheduled." }));
+    }
+    box.replaceChildren(
+      h("div", { class: "focus-h" }, h("div", null, h("h2", { text: ROLE[r].label + (S.rolePerson && roleNeedsPerson(r) ? " · " + S.rolePerson : "") }), h("p", { class: "hint", text: ROLE[r].desc }))),
+      h("div", { class: "fgrid" }, groups));
+  }
+
   const tasksOn = (di, list) => list.filter(t => t.start <= di && endOf(t) >= di)
     .sort((a, b) => isDone(a) - isDone(b) || a.start.localeCompare(b.start) || (a.title || "").localeCompare(b.title || ""));
 
@@ -960,7 +1269,7 @@ button { cursor: pointer; }
           h("div", { class: "acts" },
             (S.db && (S.canWrite || logsOn(di).length)) ? h("button", { class: "btn", type: "button", onclick: () => openDayLog(di) }, logsOn(di).length ? "View log" : "Daily log") : null,
             S.canWrite && S.db ? h("button", { class: "btn", type: "button", onclick: () => openTaskForm(null, { start: di, trade: "inspection" }) }, "+ Inspection") : null,
-            S.canWrite && S.db ? h("button", { class: "btn", type: "button", onclick: () => openTaskForm(null, { start: di }) }, "+ Add work") : null)),
+            S.canWrite && S.db ? h("button", { class: "btn", type: "button", onclick: () => openTaskForm(null, { start: di }) }, "+ Work Order") : null)),
         h("div", { class: "day-items" }, items.length ? items.map(card) : h("div", { class: "empty-day", text: "Nothing scheduled" }))
       ));
     }
@@ -987,7 +1296,7 @@ button { cursor: pointer; }
   }
 
   function renderAll() {
-    renderFilters(); renderBanner(); renderStats(); renderMain();
+    renderFilters(); renderBanner(); renderStats(); renderFocus(); renderMain();
     if (S.sheetRefresh) S.sheetRefresh();
   }
 
@@ -1047,7 +1356,7 @@ button { cursor: pointer; }
         logSection(di, items));
       const foot = S.canWrite && S.db ? h("div", { class: "sheet-f" },
         h("button", { class: "btn", type: "button", onclick: () => openTaskForm(null, { start: di, trade: "inspection" }) }, "+ Add inspection"),
-        h("button", { class: "btn primary", type: "button", onclick: () => openTaskForm(null, { start: di }) }, `+ Add work on ${fmtShort(di)}`)) : null;
+        h("button", { class: "btn primary", type: "button", onclick: () => openTaskForm(null, { start: di }) }, `+ Work Order on ${fmtShort(di)}`)) : null;
       openSheet(fmtDay(di), body, foot, draw);
     };
     draw();
@@ -1067,7 +1376,7 @@ button { cursor: pointer; }
   // ---------- Cloudflare data connection ----------
   // A small stand-in for the parts of Firebase this page used: documents in three collections,
   // live-ish updates (checks every few seconds), batched writes, and a copy saved on this device.
-  const COLS = ["projects", "tasks", "logs"];
+  const COLS = ["projects", "tasks", "logs", "reviews"];
   function apiCall(path, opts) {
     opts = opts || {};
     const headers = Object.assign({}, opts.headers || {});
@@ -1085,8 +1394,8 @@ button { cursor: pointer; }
     }, () => { const er = new Error("offline"); er.code = "unavailable"; throw er; });
   }
   function makeStore() {
-    const data = { projects: new Map(), tasks: new Map(), logs: new Map() };
-    const listeners = { projects: [], tasks: [], logs: [] };
+    const data = Object.fromEntries(COLS.map(c => [c, new Map()]));
+    const listeners = Object.fromEntries(COLS.map(c => [c, []]));
     let since = 0, syncing = null, synced = false;
     const clone = v => JSON.parse(JSON.stringify(v));
     const emit = (col, fromCache) => {
@@ -1167,7 +1476,7 @@ button { cursor: pointer; }
   }
 
   // ---------- team notes and attachments (anyone can add; only unlocked devices can delete) ----------
-  const fmtWhen = iso => { const d = new Date(iso); return isNaN(d) ? "" : d.toLocaleString("en-US", { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" }); };
+  const fmtWhen = iso => { const d = new Date(iso); return isNaN(d) ? "" : d.toLocaleString(LOC, { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" }); };
   const fmtSize = n => n >= 1048576 ? (n / 1048576).toFixed(1) + " MB" : Math.max(1, Math.round(n / 1024)) + " KB";
   const MAX_UPLOAD = 25 * 1024 * 1024;
   function teamSection(t) {
@@ -1316,11 +1625,11 @@ button { cursor: pointer; }
   // ---------- backup ----------
   function downloadBackup() {
     const pack = m => [...m.values()].map(x => { const d = Object.assign({}, x); const id = d.id; delete d.id; return { id, data: d }; });
-    const out = { exportedAt: new Date().toISOString(), projects: pack(S.projects), tasks: pack(S.tasks), logs: pack(S.logs) };
+    const out = { exportedAt: new Date().toISOString(), projects: pack(S.projects), tasks: pack(S.tasks), logs: pack(S.logs), reviews: pack(S.reviews) };
     const url = URL.createObjectURL(new Blob([JSON.stringify(out, null, 1)], { type: "application/json" }));
-    const a = document.createElement("a"); a.href = url; a.download = `Job Site Schedule backup ${todayIso()}.json`;
+    const a = document.createElement("a"); a.href = url; a.download = `Project Coordinator Dashboard backup ${todayIso()}.json`;
     document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 4000);
-    toast(`Backup downloaded: ${plural(out.projects.length, "project")}, ${plural(out.tasks.length, "job")}, ${plural(out.logs.length, "log")}`);
+    toast(`Backup downloaded: ${plural(out.projects.length, "project")}, ${plural(out.tasks.length, "job")}, ${plural(out.logs.length, "log")}, ${plural(out.reviews.length, "review")}`);
   }
 
   // ---------- import ----------
@@ -1328,7 +1637,7 @@ button { cursor: pointer; }
     out.textContent = "";
     let j;
     try { j = JSON.parse(await file.text()); } catch (e) { out.textContent = "That file isn't a schedule export. Pick the .json file you were sent."; return; }
-    const groups = [["projects", j.projects], ["tasks", j.tasks], ["logs", j.logs]];
+    const groups = [["projects", j.projects], ["tasks", j.tasks], ["logs", j.logs], ["reviews", j.reviews]];
     let n = 0, skipped = 0;
     try {
       let batch = S.db.batch(), inBatch = 0;
@@ -1420,7 +1729,7 @@ button { cursor: pointer; }
     });
     openSheet("Daily log", body, foot, null);
     if (l.updatedBy) {
-      const when = l.updatedAt ? new Date(l.updatedAt).toLocaleString("en-US", { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" }) : "";
+      const when = l.updatedAt ? new Date(l.updatedAt).toLocaleString(LOC, { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" }) : "";
       meta.textContent = `Last updated by ${personName(l.updatedBy)}${when ? " on " + when : ""}.`;
     }
   }
@@ -1451,12 +1760,12 @@ button { cursor: pointer; }
     const items = filtered().filter(t => t.start <= B && endOf(t) >= A).sort((x, y) => x.start.localeCompare(y.start));
     const pn = id => (S.projects.get(id) || {}).name || "";
     const yn = v => v ? "Yes" : "No";
-    const head = ["Project", "Work to be done", "Category", "In-house / Sub", "Project coordinator", "Project lead", "Squadron leader", "Approved workers", "Subcontractors", "Start", "Deadline", "Status", "Inspection", "Budget", "Actual cost", "Materials", "Materials delivered", "Next expected delivery", "Work order created", "Waiting on", "Tour", "Tour date", "Tour time", "Tour visitors", "Tour headcount", "Tour comments", "Class", "Class date", "Class time", "Class group", "Class headcount", "Class comments", "Media requested", "Media: what to capture", "Media link", "Architect questions", "Questions", "Answers", "Answered on", "Notes", "Team notes", "Attachments"];
+    const head = ["Project", "Work to be done", "BvA code", "In-house / Sub", "CPC", "CPL", "CTL", "CFAs", "Subcontractors", "Start", "Deadline", "Status", "Inspection", "Budget", "Actual cost", "Materials", "Materials delivered", "Next expected delivery", "Checked by CPL", "Waiting on", "Tour", "Tour date", "Tour time", "Tour visitors", "Tour headcount", "Tour comments", "Class", "Class date", "Class time", "Class group", "Class headcount", "Class comments", "Media requested", "Media: what to capture", "Media link", "Architect questions", "Questions", "Answers", "Answered on", "Notes", "Team notes", "Attachments"];
     const rows = items.map(t => [pn(t.projectId), t.title || "", (TRADE[t.trade] || TRADE.other).label, t.crew === "sub" ? "Sub" : "In-house", isInsp(t) ? "" : jobCoord(t), isInsp(t) ? "" : jobLead(t), t.squadLeader || "", workersOf(t).join(", "), subsOf(t).join(", "), t.start, endOf(t),
-      STATUS[t.status] || "Scheduled", isInsp(t) ? `${INSP_TYPE[t.inspType] ? INSP_TYPE[t.inspType] + ": " : ""}${INSP[t.inspResult] || "Pending"}` : "", (t.budget == null || t.budget === "") ? "" : Number(t.budget), numOrNull(t.actualCost) ?? "",
+      STATUS[t.status] || "Draft", isInsp(t) ? `${INSP_TYPE[t.inspType] ? INSP_TYPE[t.inspType] + ": " : ""}${INSP[t.inspResult] || "Pending"}` : "", (t.budget == null || t.budget === "") ? "" : Number(t.budget), numOrNull(t.actualCost) ?? "",
       matList(t).map(m => `${lineText(m)} - ${lineStatus(m)}`).join("; "),
       matList(t).length ? `${matList(t).filter(m => m.status === "delivered").length} of ${matList(t).length}` : "",
-      matList(t).filter(m => linePending(m) && m.date).map(m => m.date).sort()[0] || "", isInsp(t) ? "" : yn(t.workOrder),
+      matList(t).filter(m => linePending(m) && m.date).map(m => m.date).sort()[0] || "", isInsp(t) ? "" : (t.checkedBy ? `${t.checkedBy} ${(t.checkedAt || "").slice(0, 10)}` : ""),
       (Array.isArray(t.dependsOn) ? t.dependsOn : []).map(id => S.tasks.get(id)).filter(Boolean).map(x => `${x.title || "Untitled"} (${depState(x)})`).join("; "),
       yn(t.obsTour), t.obsTour ? visitDate(t, "tour") : "", t.obsTour ? fmtTime(t.tourTime) : "", t.obsTour ? (t.tourWho || "") : "", t.obsTour ? (t.tourCount ?? "") : "", t.obsTour ? (t.tourNotes || "") : "",
       yn(t.obsRequity), t.obsRequity ? visitDate(t, "req") : "", t.obsRequity ? fmtTime(t.reqTime) : "", t.obsRequity ? (t.reqWho || "") : "", t.obsRequity ? (t.reqCount ?? "") : "", t.obsRequity ? (t.reqNotes || "") : "",
@@ -1470,7 +1779,7 @@ button { cursor: pointer; }
     const total = items.reduce((s, t) => s + (Number(t.budget) || 0), 0);
     const ws1 = XLSX.utils.aoa_to_sheet([head, ...rows, [], ["Totals", "", "", "", "", "", "", "", "", "", "", "", "", total, items.reduce((s, t) => s + (numOrNull(t.actualCost) || 0), 0)]]);
     ws1["!cols"] = head.map(x => ({ wch: ["Work to be done", "Materials", "Media: what to capture", "Notes"].includes(x) ? 40 : x === "Project" ? 24 : 16 }));
-    const chead = ["Changed on", "Changed by", "Project", "Work to be done", "What changed", "From", "To", "Days / amount", "Type", "Tied to", "Coordinator", "Lead", "Squadron leader", "Subcontractors", "Reason"];
+    const chead = ["Changed on", "Changed by", "Project", "Work to be done", "What changed", "From", "To", "Days / amount", "Type", "Tied to", "CPC", "CPL", "CTL", "Subcontractors", "Reason"];
     const TYPE_TXT = { delay: "Unexpected delay", early: "Unexpected early start", planned: "Planned", overrun: "Unexpected cost increase", savings: "Unexpected savings" };
     const crows = items.flatMap(t => (Array.isArray(t.history) ? t.history : []).map(e => [
       (e.at || "").slice(0, 10), e.by || "", pn(t.projectId), t.title || "",
@@ -1564,7 +1873,7 @@ button { cursor: pointer; }
   const plural = (n, w) => `${n} ${w}${Math.abs(n) === 1 ? "" : "s"}`;
   const rangeTxt = (a, b) => a === b ? fmtShort(a) : `${fmtShort(a)} to ${fmtShort(b)}`;
   const shiftTxt = (n, what) => n === 0 ? "" : `${what} ${plural(Math.abs(n), "day")} ${n > 0 ? "later" : "earlier"}`;
-  const ROLE_TXT = { coordinator: "Project coordinator", lead: "Project lead", squad: "Squadron leader", sub: "Subcontractor", disputed: "Disputed", external: "External" };
+  const ROLE_TXT = { coordinator: "CPC", lead: "CPL", squad: "CTL", sub: "Subcontractor", disputed: "Disputed", external: "External" };
 
   // "Tied to" holds a list of roles; older records stored one word.
   function tiedList(e) {
@@ -1577,8 +1886,8 @@ button { cursor: pointer; }
   }
   const TIED_ORDER = ["coordinator", "lead", "squad", "sub", "disputed", "external"];
   function tiedOptions(names) {
-    return [["coordinator", "Project coordinator", names.coord || "No name set for this job"], ["lead", "Project lead", names.lead || "No name set for this job"],
-      ["squad", "Squadron leader", names.squad || "No name set for this job"],
+    return [["coordinator", "Project Coordinator (CPC)", names.coord || "No name set for this Work Order"], ["lead", "Project Leader (CPL)", names.lead || "No name set for this Work Order"],
+      ["squad", "Team Leader (CTL)", names.squad || "No name set for this Work Order"],
       ...(names.showSub ? [["sub", "Subcontractor", names.subs && names.subs.length ? names.subs.join(", ") : "No subcontractor named on this job"]] : []),
       ["disputed", "Disputed", "Fault is contested between the people checked"],
       ["external", "External", "Outside cause (weather, owner, city, utility…)"]];
@@ -1768,9 +2077,9 @@ button { cursor: pointer; }
   const CHANGE_TYPE = { delay: "Unexpected delay", early: "Unexpected early start", planned: "Planned change", overrun: "Unexpected cost increase", savings: "Unexpected savings" };
   const sameEntry = (a, b) => a && b && a.at === b.at && a.kind === b.kind;
   function tiedName(e) {
-    return tiedList(e).map(r => r === "coordinator" ? `Coordinator${e.coordinator ? " · " + e.coordinator : ""}`
-      : r === "lead" ? `Lead${e.lead ? " · " + e.lead : ""}`
-      : r === "squad" ? `Squadron leader${e.squadLeader ? " · " + e.squadLeader : ""}`
+    return tiedList(e).map(r => r === "coordinator" ? `CPC${e.coordinator ? " · " + e.coordinator : ""}`
+      : r === "lead" ? `CPL${e.lead ? " · " + e.lead : ""}`
+      : r === "squad" ? `CTL${e.squadLeader ? " · " + e.squadLeader : ""}`
       : r === "sub" ? `Subcontractor${Array.isArray(e.subs) && e.subs.length ? " · " + e.subs.join(", ") : ""}`
       : ROLE_TXT[r] || r);
   }
@@ -1804,7 +2113,7 @@ button { cursor: pointer; }
         .sort((a, b) => b.e.at.localeCompare(a.e.at));
       const rows = recs.map(({ t, e }) => {
         const key = `${t.id}|${e.at}|${e.kind}`;
-        const when = new Date(e.at).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
+        const when = new Date(e.at).toLocaleDateString(LOC, { month: "short", day: "numeric", year: "numeric" });
         const what = e.kind === "budget"
           ? `Budget ${money(e.from)} → ${money(e.to)} (${e.amount > 0 ? "+" : "−"}${money(Math.abs(e.amount || 0))})`
           : `Dates ${rangeTxt(e.from.start, e.from.end)} → ${rangeTxt(e.to.start, e.to.end)} (${plural(e.days || 0, "day")})`;
@@ -1889,9 +2198,9 @@ button { cursor: pointer; }
       const people = e => {
         const out = [];
         for (const r of tiedList(e)) {
-          if (r === "coordinator") out.push([e.coordinator || "Unnamed", "Coordinator"]);
-          else if (r === "lead") out.push([e.lead || "Unnamed", "Lead"]);
-          else if (r === "squad") out.push([e.squadLeader || "Unnamed", "Squadron leader"]);
+          if (r === "coordinator") out.push([e.coordinator || "Unnamed", "CPC"]);
+          else if (r === "lead") out.push([e.lead || "Unnamed", "CPL"]);
+          else if (r === "squad") out.push([e.squadLeader || "Unnamed", "CTL"]);
           else if (r === "sub") (Array.isArray(e.subs) && e.subs.length ? e.subs : ["Unnamed"]).forEach(n => out.push([n, "Subcontractor"]));
           else if (r === "disputed") out.push(["Disputed", ""]);
           else if (r === "external") out.push(["External", ""]);
@@ -1929,7 +2238,7 @@ button { cursor: pointer; }
       const stable = started.filter(t => !unexpected(t));
       const visP = {};
       for (const t of started) {
-        for (const [n, r] of [[jobCoord(t), "Coordinator"], [jobLead(t), "Lead"], [(t.squadLeader || "").trim(), "Squadron leader"]]) {
+        for (const [n, r] of [[jobCoord(t), "CPC"], [jobLead(t), "CPL"], [(t.squadLeader || "").trim(), "CTL"]]) {
           if (!n) continue;
           const k = roleKey(n, r); const o = visP[k] || (visP[k] = { n: [], s: 0 });
           o.n.push(notice(t)); if (!unexpected(t)) o.s++;
@@ -1988,7 +2297,7 @@ button { cursor: pointer; }
           tile("Budgeted (jobs with actual cost)", money(tb), plural(costed.length, "job")),
           tile("Actual cost", money(ta), costed.length ? `${signed(ta - tb)} vs budget` : "Enter actual cost on finished jobs", ta > tb ? "alert" : ""),
           tile("Budget set ahead", r1(avg(bNotice)), "Average days before the job started")),
-        tbl(["Category", "Jobs", "Budget", "Actual", "Over / under", "%"], catRows, "No jobs have both a budget and an actual cost yet."),
+        tbl(["BvA code", "Work Orders", "Budget", "Actual", "Over / under", "%"], catRows, "No jobs have both a budget and an actual cost yet."),
         h("div", { class: "stats" },
           tile("Unexpected cost increases", String(over.length), money(sum(over, e => Math.abs(e.amount))) + " added", over.length ? "alert" : ""),
           tile("Unexpected savings", String(save.length), money(sum(save, e => Math.abs(e.amount))) + " saved")),
@@ -2017,7 +2326,7 @@ button { cursor: pointer; }
     const d = Object.assign({
       projectId: S.project !== "all" ? S.project : (sortedProjects()[0] || {}).id || "__new",
       title: "", trade: S.trade !== "all" && S.trade !== "inspection" ? S.trade : "framing", crew: "inhouse", assignee: "",
-      start: todayIso(), end: "", budget: "", materials: "", notes: "", workOrder: false, status: "scheduled",
+      start: todayIso(), end: "", budget: "", materials: "", notes: "", workOrder: false, status: "draft",
       obsTour: false, obsRequity: false, media: false, mediaWhat: "", mediaLink: "",
       matStatus: "", matDate: "", inspResult: "pending", dependsOn: [],
       tourTime: "", tourWho: "", tourCount: "", reqTime: "", reqWho: "", reqCount: "",
@@ -2043,16 +2352,16 @@ button { cursor: pointer; }
     const title = h("textarea", { id: "f-title", rows: "2", placeholder: "What needs to be done (e.g. Frame second-floor bathroom wall)", value: d.title, disabled: ro });
     const inspForm = d.trade === "inspection";
     const trade = sel("f-trd", inspForm ? [["inspection", "Inspection"]] : TRADES.filter(([k]) => k !== "inspection").map(([k, l]) => [k, l]), d.trade, { disabled: ro });
-    const tradeCell = field("Category", trade, "f-trd");
+    const tradeCell = field("BvA code", trade, "f-trd");
     tradeCell.hidden = inspForm;
     const crewSeg = h("div", { class: "radio-seg", role: "radiogroup", "aria-label": "In-house or sub" },
       ...[["inhouse", "In-house"], ["sub", "Sub"]].map(([v, l]) => h("label", null,
         h("input", { type: "radio", name: "crew", value: v, checked: d.crew === v, disabled: ro }), h("span", { text: l }))));
     namesList();
     const projDef = id => S.projects.get(id) || {};
-    const coordIn = h("input", { type: "text", id: "f-coord", list: "names-dl", placeholder: "Manages the calendar", value: t ? jobCoord(d) : (projDef(d.projectId).coordinator || ""), disabled: ro, autocomplete: "off" });
-    const leadIn = h("input", { type: "text", id: "f-lead", list: "names-dl", placeholder: "Runs the job on site", value: t ? jobLead(d) : (projDef(d.projectId).lead || ""), disabled: ro, autocomplete: "off" });
-    const squadIn = h("input", { type: "text", id: "f-squad", list: "names-dl", placeholder: "Leads the crew on this job", value: d.squadLeader || "", disabled: ro, autocomplete: "off" });
+    const coordIn = h("input", { type: "text", id: "f-coord", list: "names-dl", placeholder: "Keeps the systems and Work Orders", value: t ? jobCoord(d) : (projDef(d.projectId).coordinator || ""), disabled: ro, autocomplete: "off" });
+    const leadIn = h("input", { type: "text", id: "f-lead", list: "names-dl", placeholder: "Owns the project on site", value: t ? jobLead(d) : (projDef(d.projectId).lead || ""), disabled: ro, autocomplete: "off" });
+    const squadIn = h("input", { type: "text", id: "f-squad", list: "names-dl", placeholder: "Runs this Work Order with the crew", value: d.squadLeader || "", disabled: ro, autocomplete: "off" });
     const workersIn = chipInput("f-workers", workersOf(d), ro, "Type a name, press Enter");
     const subsIn = chipInput("f-subs", subsOf(d), ro, "Company or name, press Enter", "subs-dl");
     const subField = h("div", { class: "field" }, h("label", { for: "f-subs", text: "Subcontractor" }), subsIn, h("span", { class: "hint", text: "Subcontractors you've used before show up as suggestions." }));
@@ -2209,20 +2518,19 @@ button { cursor: pointer; }
       lim && !S.me ? field("Your name", limName, "f-myname") : null,
       field("Project", projSel, "f-proj"), newBox,
       h("div", { class: "row2" }, tradeCell, crewCell, inspTypeCell),
-      w(field("Work to be done", title, "f-title")),
-      w(h("div", { class: "row2" }, field("Project coordinator", coordIn, "f-coord"), field("Project lead", leadIn, "f-lead"))),
+      w(field("Work Order (what needs to be done)", title, "f-title")),
+      w(h("div", { class: "row2" }, field("Project Coordinator (CPC)", coordIn, "f-coord"), field("Project Leader (CPL)", leadIn, "f-lead"))),
       subField,
-      w(field("Squadron leader", squadIn, "f-squad")),
-      w(h("div", { class: "field" }, h("label", { for: "f-workers", text: "Approved workers" }), workersIn, h("span", { class: "hint", text: "Names you've used before show up as suggestions." }))),
+      w(field("Team Leader (CTL)", squadIn, "f-squad")),
+      w(h("div", { class: "field" }, h("label", { for: "f-workers", text: "Field Associates (CFAs)" }), workersIn, h("span", { class: "hint", text: "Names you've used before show up as suggestions." }))),
       h("div", { class: "row2" }, h("div", { class: "field" }, startLbl, start), endCell, inspBox),
       w(h("div", { class: "row2" }, field("Budget", h("div", { class: "money-in" }, h("span", { text: "$" }), budget), "f-budget"), field("Actual cost", h("div", { class: "money-in" }, h("span", { text: "$" }), actual), "f-actual"))),
-      w(field("Status", status, "f-status")),
+      w(field("Work Order status", status, "f-status")),
       w(matField),
       w(h("div", { class: "field" }, h("label", { for: "f-dep", text: "Waiting on (can't start until done)" }), depList, depSel,
         h("span", { class: "hint", text: "Pick earlier work or an inspection in this project. You'll see a warning until it's done or passed." }))),
       field("Notes", notes, "f-notes"),
       editing ? teamSection(t) : h("div", { class: "hint", text: "Save this job first, then anyone can add team notes and attach files." }),
-      w(woRow),
       w(h("div", { class: "field" }, h("span", { class: "lbl", text: "Observed work (check any that apply)" }),
         h("div", { class: "checks" },
           h("label", { class: "check-row plain", for: "f-tour" }, obsTour, "Tour"),
@@ -2240,7 +2548,7 @@ button { cursor: pointer; }
     const dupBtn = editing && !ro ? h("button", { class: "btn", type: "button", onclick: () => {
       const c = Object.assign({}, S.tasks.get(t.id) || t);
       for (const k of ["id", "createdBy", "createdAt", "updatedBy", "updatedAt"]) delete c[k];
-      Object.assign(c, { status: "scheduled", workOrder: false, inspResult: "pending", mediaLink: "", dependsOn: [],
+      Object.assign(c, { status: "draft", workOrder: false, closedBy: "", closedAt: "", checkedBy: "", checkedAt: "", inspResult: "pending", mediaLink: "", dependsOn: [],
         materialsList: matList(c).map(m => ({ name: m.name, qty: m.qty || "", status: "needed", date: "" })), materials: "", matStatus: "", matDate: "", archQ: false, archQs: [], archText: "", archA: "", archAnsweredAt: "", noteLog: [], attachments: [], actualCost: null, history: [] });
       openTaskForm(null, c); toast("Copy ready. Change the date or details, then add it.");
     } }, "Duplicate") : null;
@@ -2334,7 +2642,7 @@ button { cursor: pointer; }
         crew: (body.querySelector('input[name="crew"]:checked') || {}).value || "inhouse",
         assignee: "", coordinator: coordIn.value.trim(), lead: leadIn.value.trim(), squadLeader: squadIn.value.trim(), workers: workersIn.read(), subs: subField.hidden ? [] : subsIn.read(), start: start.value, end: end.value || "",
         budget: b === "" ? null : Number(b), actualCost: ac === "" ? null : Number(ac), materialsList: [...mrows.children].map(r => r.read && r.read()).filter(Boolean), materials: "", notes: notes.value.trim(),
-        workOrder: wo.checked, status: status.value,
+        workOrder: status.value !== "draft", status: status.value,
         obsTour: obsTour.checked, obsRequity: obsReq.checked,
         media: media.checked, mediaWhat: mediaWhat.value.trim(), mediaLink: ml,
         matStatus: "", matDate: "",
@@ -2350,7 +2658,7 @@ button { cursor: pointer; }
       };
       if (ins) Object.assign(data, {
         crew: "sub", assignee: "", workers: [], squadLeader: "", end: "", budget: null, materialsList: [], workOrder: false, dependsOn: [],
-        status: inspRes.value === "pass" ? "done" : "scheduled",
+        status: inspRes.value === "pass" ? "checked" : "ready",
         obsTour: false, obsRequity: false, media: false, mediaWhat: "", mediaLink: "",
         archQ: false, archQs: [], archText: "", archA: "", archAnsweredAt: "",
         tourTime: "", tourWho: "", tourCount: "", reqTime: "", reqWho: "", reqCount: "", tourDate: "", reqDate: "", tourNotes: "", reqNotes: ""
@@ -2384,8 +2692,8 @@ button { cursor: pointer; }
       } else saveBtn.disabled = false;
     });
 
-    const noun = inspForm ? "inspection" : "work";
-    openSheet(editing ? (lim ? "Update work" : ro ? (inspForm ? "Inspection" : "Work item") : "Edit " + noun) : (defaults && defaults.title ? "Duplicate " + noun : "Add " + noun), body, foot, null);
+    const noun = inspForm ? "inspection" : "Work Order";
+    openSheet(editing ? (lim ? "Update Work Order" : ro ? (inspForm ? "Inspection" : "Work Order") : "Edit " + noun) : (defaults && defaults.title ? "Duplicate " + noun : "Add " + noun), body, foot, null);
 
     if (editing && !ro && Array.isArray(t.history) && t.history.length) {
       meta.after(h("div", { class: "proj-actions" },
@@ -2395,7 +2703,7 @@ button { cursor: pointer; }
     if (editing && (t.updatedBy || t.createdBy)) {
       {
         const nm = personName;
-        const when = t.updatedAt ? new Date(t.updatedAt).toLocaleString("en-US", { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" }) : "";
+        const when = t.updatedAt ? new Date(t.updatedAt).toLocaleString(LOC, { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" }) : "";
         meta.textContent = (t.createdBy ? `Added by ${nm(t.createdBy)}. ` : "") + (t.updatedBy ? `Last updated by ${nm(t.updatedBy)}${when ? " on " + when : ""}.` : "");
       }
     }
@@ -2406,10 +2714,10 @@ button { cursor: pointer; }
   const jobLeadRaw = t => (t.lead || "").trim();
   // Each group says where its names live on jobs, projects and past change records.
   const NAME_GROUPS = [
-    { key: "coordinator", label: "Project coordinators", one: "coordinator", job: t => [jobCoordRaw(t)], proj: p => [(p.coordinator || "").trim()], field: "coordinator" },
-    { key: "lead", label: "Project leads", one: "lead", job: t => [jobLeadRaw(t)], proj: p => [(p.lead || "").trim()], field: "lead" },
-    { key: "squad", label: "Squadron leaders", one: "squadron leader", job: t => [(t.squadLeader || "").trim()], field: "squadLeader" },
-    { key: "workers", label: "Approved workers", one: "worker", job: t => workersOf(t), list: true },
+    { key: "coordinator", label: "Project Coordinators (CPC)", one: "CPC", job: t => [jobCoordRaw(t)], proj: p => [(p.coordinator || "").trim()], field: "coordinator" },
+    { key: "lead", label: "Project Leaders (CPL)", one: "CPL", job: t => [jobLeadRaw(t)], proj: p => [(p.lead || "").trim()], field: "lead" },
+    { key: "squad", label: "Team Leaders (CTL)", one: "CTL", job: t => [(t.squadLeader || "").trim()], field: "squadLeader" },
+    { key: "workers", label: "Field Associates (CFA)", one: "CFA", job: t => workersOf(t), list: true },
     { key: "subs", label: "Subcontractors", one: "subcontractor", job: t => subsOf(t), field: "subs", list: true }
   ];
   function groupUsage(g, n) {
@@ -2497,6 +2805,446 @@ button { cursor: pointer; }
     draw();
   }
 
+  // ---------- Español ----------
+  // Whole phrases shown on screen. Anything not listed stays in English (names, titles and notes people type are never translated on purpose).
+  const ES = {
+    "Project Coordinator Dashboard": "Panel de Coordinación de Proyectos",
+    "Appalachian Field Services · Work Orders, schedule, materials and Budget vs. Actuals": "Appalachian Field Services · Órdenes de Trabajo, calendario, materiales y Presupuesto vs. Real",
+    "+ Work Order": "+ Orden de Trabajo", "+ Inspection": "+ Inspección", "+ Add inspection": "+ Agregar inspección", "+ Add material": "+ Agregar material",
+    "+ Add milestone": "+ Agregar hito", "+ Add follow-up": "+ Agregar seguimiento", "+ Add another question": "+ Agregar otra pregunta",
+    "+ Add the first work item": "+ Agregar el primer trabajo", "+ Add work or inspection this waits on…": "+ Agregar trabajo o inspección del que depende…", "+ New project…": "+ Proyecto nuevo…",
+    "1. Budget vs. Actuals by BvA code": "1. Presupuesto vs. Real por código BvA", "2. Milestones": "2. Hitos", "3. Work Orders": "3. Órdenes de Trabajo",
+    "4. Risks and early signals": "4. Riesgos y señales tempranas", "5. Training needs (TWIC)": "5. Necesidades de capacitación (TWIC)", "6. Follow-ups": "6. Seguimientos",
+    "A project needs a name.": "El proyecto necesita un nombre.",
+    "Access, inspections, who to call, anything the crew should know": "Acceso, inspecciones, a quién llamar, lo que el equipo debe saber",
+    "Actual": "Real", "Actual cost": "Costo real", "Add a note for the team (anyone can add; earlier notes stay as written)": "Agregue una nota para el equipo (cualquiera puede agregar; las notas anteriores no cambian)",
+    "Add a project": "Agregar un proyecto", "Add a project first.": "Primero agregue un proyecto.", "Add note": "Agregar nota", "Add photos": "Agregar fotos", "Add project": "Agregar proyecto",
+    "Add coordinator and lead names in Projects to see this by person.": "Agregue los nombres del CPC y CPL en Proyectos para ver esto por persona.",
+    "Add the shared Drive folder or file link once the media is uploaded.": "Agregue el enlace de Drive cuando los medios estén subidos.",
+    "Add to schedule": "Agregar al calendario", "Added to the schedule": "Agregado al calendario", "Address": "Dirección", "Address (optional)": "Dirección (opcional)", "Address or notes (optional)": "Dirección o notas (opcional)",
+    "All BvA codes": "Todos los códigos BvA", "All CPCs": "Todos los CPC", "All answered": "Todas respondidas", "All projects": "Todos los proyectos", "All requested media is in.": "Todos los medios solicitados están entregados.",
+    "All reviews": "Todas las revisiones", "All subcontractors": "Todos los subcontratistas", "All their projects": "Todos sus proyectos", "All time": "Todo el tiempo", "All work": "Todo el trabajo",
+    "Amount": "Cantidad", "Answer": "Responder", "Answered": "Respondida", "Answered in the last 30 days": "Respondidas en los últimos 30 días", "Answered on": "Respondida el", "Answers": "Respuestas",
+    "Anyone with the link can view the schedule. Editing needs the team passcode, entered once per device. Your name is saved with every change you make.": "Cualquiera con el enlace puede ver el calendario. Para editar se necesita la clave del equipo, una vez por dispositivo. Su nombre se guarda con cada cambio.",
+    "Anything else": "Cualquier otra cosa", "Appliances": "Electrodomésticos", "Architect": "Arquitecto(a)", "Architect answered": "El arquitecto respondió", "Architect question": "Pregunta para el arquitecto",
+    "Architect question: any": "Pregunta para el arquitecto: todas", "Architect question: open": "Pregunta para el arquitecto: abierta", "Architect questions": "Preguntas para el arquitecto",
+    "Architect questions can't be cleared while editing is locked. Put the question back, or unlock editing to remove it.": "No se pueden borrar preguntas con la edición bloqueada. Vuelva a escribir la pregunta o desbloquee la edición.",
+    "Architect's answer": "Respuesta del arquitecto", "Ask when something is unclear": "Pregunte cuando algo no esté claro", "Assign to CTL": "Asignar al CTL", "Assign to a CTL": "Asignar a un CTL",
+    "Assigned": "Asignada", "Assigned to CTL": "Asignada al CTL", "Attach files": "Adjuntar archivos", "Attachments": "Archivos adjuntos",
+    "Average days before the job started": "Promedio de días antes de empezar", "Average days of notice": "Promedio de días de aviso", "Avg days of notice": "Días de aviso (prom.)",
+    "Back to Projects": "Volver a Proyectos", "Back to Stats": "Volver a Estadísticas", "Back to day": "Volver al día", "Before you start": "Antes de empezar", "Bottlenecks": "Cuellos de botella",
+    "Bring in projects and Work Orders from a backup file (.json). Items already here are skipped.": "Traiga proyectos y Órdenes de Trabajo desde un respaldo (.json). Lo que ya existe se omite.",
+    "Budget": "Presupuesto", "Budget drift": "Desvío de presupuesto", "Budget set ahead": "Presupuesto fijado de antemano", "Budgeted (jobs with actual cost)": "Presupuestado (trabajos con costo real)",
+    "Budgeted this month": "Presupuestado este mes", "Budgeted this week": "Presupuestado esta semana", "Building Exterior Work": "Trabajo exterior del edificio", "Building final": "Final de edificio",
+    "BvA code": "Código BvA", "CPC + CPL reviews": "Revisiones CPC + CPL", "CPL quality check": "Revisión de calidad del CPL", "CPL reviews": "Revisiones con el CPL",
+    "Cabinets / Counters": "Gabinetes / Encimeras", "Cancel": "Cancelar", "Capture requested": "Captura solicitada", "Change undone": "Cambio deshecho", "Changed by": "Cambiado por", "Changed on": "Cambiado el",
+    "Can't reach the schedule right now. You're seeing the copy saved on this device; it will update when the connection is back.": "No se puede conectar ahora. Está viendo la copia guardada en este dispositivo; se actualizará cuando vuelva la conexión.",
+    "Changes": "Cambios", "Changes saved": "Cambios guardados", "Check": "Revisar", "Checked": "Revisada", "Checked by CPL": "Revisada por el CPL",
+    "Check at least one option under Tied to for the budget change.": "Marque al menos una opción en Relacionado con para el cambio de presupuesto.",
+    "Check at least one option under Tied to for the date change.": "Marque al menos una opción en Relacionado con para el cambio de fecha.", "Check at least one option under Tied to.": "Marque al menos una opción en Relacionado con.",
+    "Class": "Clase", "Class comments": "Comentarios de la clase", "Class date": "Fecha de la clase", "Class group": "Grupo de la clase", "Class headcount": "Asistentes a la clase", "Class time": "Hora de la clase",
+    "Classes and tours (next 30 days)": "Clases y recorridos (próximos 30 días)", "Classes, tours and media to capture for training.": "Clases, recorridos y medios para capacitación.",
+    "Clean and store tools at the end of the day": "Limpie y guarde las herramientas al final del día", "Clear a job's statistics": "Borrar estadísticas de un trabajo", "Clear job statistics": "Borrar estadísticas del trabajo",
+    "Close": "Cerrar", "Close or check": "Cerrar o revisar", "Close out": "Cerrar", "Close out Work Order": "Cerrar Orden de Trabajo", "Closed out (needs CPL check)": "Cerrada (falta revisión del CPL)",
+    "Closed out by a CTL": "Cerrada por un CTL", "Closed out by the CTL; waiting for the CPL quality check": "Cerrada por el CTL; espera revisión de calidad del CPL", "Closed out. Waiting for the CPL quality check.": "Cerrada. Espera la revisión de calidad del CPL.",
+    "Colors, dots and tags on the calendar": "Colores, puntos y etiquetas del calendario", "Comments": "Comentarios", "Company or name, press Enter": "Empresa o nombre, presione Enter",
+    "Copy ready. Change the date or details, then add it.": "Copia lista. Cambie la fecha o los detalles y agréguela.", "Couldn't add the note. Try again.": "No se pudo agregar la nota. Intente de nuevo.",
+    "Couldn't close out. Try again.": "No se pudo cerrar. Intente de nuevo.", "Couldn't delete the file.": "No se pudo borrar el archivo.", "Couldn't reach the schedule. Check your connection and try again.": "No se pudo conectar. Revise su conexión e intente de nuevo.",
+    "Couldn't save. Check your connection and try again.": "No se pudo guardar. Revise su conexión e intente de nuevo.", "Count": "Cantidad", "Crew count": "Personas en el equipo", "Crew on site": "Equipo en el sitio",
+    "Curriculum Developer": "Desarrollador(a) de Currículo", "Daily log": "Registro diario", "Daily log saved": "Registro diario guardado", "Daily log written": "Registro diario escrito", "Daily logs": "Registros diarios",
+    "Dashed edge: continues": "Borde punteado: continúa", "Dashed outline: draft": "Contorno punteado: borrador", "Data looks complete.": "Los datos están completos.", "Date": "Fecha", "Dates": "Fechas",
+    "Days / amount": "Días / cantidad", "Deadline": "Fecha límite", "Delay days": "Días de retraso", "Delays": "Retrasos", "Delete": "Borrar", "Delete log": "Borrar registro", "Delete this file?": "¿Borrar este archivo?",
+    "Days of notice is how many days before a job started its dates were set and then left alone. Higher is better: it means the plan held.": "Los días de aviso son cuántos días antes de empezar se fijaron las fechas sin cambios. Más es mejor: el plan se mantuvo.",
+    "Delete this log?": "¿Borrar este registro?", "Delete this project?": "¿Borrar este proyecto?", "Delete this record from the stats?": "¿Borrar este registro de las estadísticas?", "Delete this work item?": "¿Borrar este trabajo?",
+    "Delivered": "Entregado", "Demo / Debris Removal": "Demolición / Retiro de escombros", "Describe the work to be done.": "Describa el trabajo a realizar.", "Describe what was completed.": "Describa lo que se completó.",
+    "Details not set": "Detalles sin definir", "Disputed": "En disputa", "Disputed needs the people involved checked too.": "En disputa necesita que también marque a las personas involucradas.",
+    "Documentation gaps": "Faltas de documentación", "Done": "Hecho", "Done (carried over)": "Hecho (pendiente anterior)", "Download full backup (.json)": "Descargar respaldo completo (.json)",
+    "Draft": "Borrador", "Draft (CPC + CPL preparing)": "Borrador (CPC + CPL preparando)", "Draft Work Orders": "Órdenes de Trabajo en borrador", "Drafts to finish": "Borradores por terminar",
+    "Drag to change the end date": "Arrastre para cambiar la fecha final", "Drag to change the start date": "Arrastre para cambiar la fecha de inicio", "Drag to resize": "Arrastre para cambiar el tamaño",
+    "Drywall / Plaster Install / Repair": "Drywall / Yeso: instalación y reparación", "Due": "Pendiente", "Due by end of day": "Para el final del día", "Duplicate": "Duplicar",
+    "Each project is a job site with its own job number, CPC, CPL and milestones. Every Work Order belongs to one project.": "Cada proyecto es un sitio con su número de trabajo, CPC, CPL e hitos. Cada Orden de Trabajo pertenece a un proyecto.",
+    "Earlier work or inspection not done": "Trabajo o inspección anterior sin terminar", "Early days": "Días adelantados", "Early starts": "Inicios adelantados", "Editing as": "Editando como", "Editing as ": "Editando como ",
+    "Editing is locked on this device. You can still add team notes and files, and add to or update Materials, Tour, Class, Architect questions and Media. Everything else is view-only.": "La edición está bloqueada en este dispositivo. Aún puede agregar notas y archivos, y actualizar Materiales, Recorrido, Clase, Preguntas para el arquitecto y Medios. Lo demás es solo lectura.",
+    "Editing locked on this device": "Edición bloqueada en este dispositivo", "Editing unlocked on this device": "Edición desbloqueada en este dispositivo", "Electric": "Electricidad", "Electric final": "Final eléctrico",
+    "Electric rough-in": "Instalación eléctrica preliminar", "End": "Fin", "End-of-day checks": "Revisión de fin de día", "Enter actual cost on finished jobs": "Ingrese el costo real de los trabajos terminados",
+    "Enter the actual cost as a dollar amount, like 2500 or 2500.50.": "Ingrese el costo real en dólares, como 2500 o 2500.50.", "Enter the budget as a dollar amount, like 2500 or 2500.50.": "Ingrese el presupuesto en dólares, como 2500 o 2500.50.",
+    "Enter the team passcode.": "Ingrese la clave del equipo.", "Enter your name before saving.": "Ingrese su nombre antes de guardar.", "Enter your name first.": "Primero ingrese su nombre.",
+    "Enter your name so the team can see who made each change.": "Ingrese su nombre para que el equipo vea quién hizo cada cambio.",
+    "Every project, Work Order, daily log and review, for safekeeping or moving to another copy.": "Cada proyecto, Orden de Trabajo, registro diario y revisión, para guardar o pasar a otra copia.",
+    "Everyone": "Todos", "Everyone in this role": "Todos en este rol", "Expand panel": "Ampliar panel", "Expected delivery": "Entrega esperada", "Export": "Exportar", "External": "Externo",
+    "Faded: checked by CPL": "Atenuado: revisada por el CPL", "Failed": "No aprobada", "Fault is contested between the people checked": "La responsabilidad está en disputa entre las personas marcadas",
+    "Field Associate (CFA)": "Asociado(a) de Campo (CFA)", "Field Associates (CFA)": "Asociados de Campo (CFA)", "Field Associates (CFAs)": "Asociados de Campo (CFA)", "File": "Archivo", "File attached": "Archivo adjunto", "File deleted": "Archivo borrado",
+    "Fill in when done": "Llenar al terminar", "Filter by BvA code": "Filtrar por código BvA", "Filter by CPC": "Filtrar por CPC", "Filter by observed or media": "Filtrar por observado o medios", "Filter by project": "Filtrar por proyecto",
+    "Fix": "Corregir", "Fix spelling": "Corregir ortografía", "Flooring": "Pisos", "Framing": "Estructura", "From": "De", "Full backup": "Respaldo completo", "Generate or finish": "Generar o terminar",
+    "Give the project a name.": "Póngale un nombre al proyecto.", "HVAC final": "Final de HVAC", "HVAC rough-in": "HVAC preliminar", "Half of jobs had more": "La mitad de los trabajos tuvo más",
+    "Hazards, PPE and lead-safe practices": "Peligros, EPP y prácticas seguras con plomo", "Headcount": "Asistentes", "Import": "Importar", "Import finished": "Importación terminada", "In progress": "En curso",
+    "In-house": "Equipo propio", "In-house / Sub": "Propio / Sub", "In-house or sub": "Propio o subcontratista", "Increases": "Aumentos", "Inspection": "Inspección", "Inspection date": "Fecha de inspección",
+    "Inspection pending": "Inspección pendiente", "Inspection passed": "Inspección aprobada", "Inspection failed": "Inspección no aprobada", "Inspection result": "Resultado de la inspección", "Inspection type": "Tipo de inspección",
+    "Inspections for your work": "Inspecciones de su trabajo", "Insulation": "Aislamiento", "Insulation / Air Seal": "Aislamiento / Sellado de aire", "Interior Cleaning": "Limpieza interior", "Interior Masonry / Waterproofing": "Mampostería interior / Impermeabilización",
+    "Job": "Trabajo", "Job number": "Número de trabajo", "Jobs": "Trabajos", "Jobs with no surprise": "Trabajos sin sorpresas", "Keep": "Conservar", "Keeps the systems and Work Orders": "Mantiene los sistemas y las Órdenes de Trabajo", "Key": "Leyenda",
+    "Key points the CPL and CPC track at each review: permits, rough-in inspections, insulation, drywall, finals, close-out. They show as flag dots on the calendar.": "Puntos clave que el CPL y el CPC revisan: permisos, inspecciones preliminares, aislamiento, drywall, finales, cierre. Aparecen como banderas en el calendario.",
+    "Landscape, Hardscape & Fencing": "Jardinería, pavimentos y cercas", "Last 12 months": "Últimos 12 meses", "Last 90 days": "Últimos 90 días", "Leave blank for one-day work": "Deje en blanco si es de un día",
+    "Loading the schedule": "Cargando el calendario", "Lock": "Bloquear", "Lock editing on this device": "Bloquear la edición en este dispositivo", "Log deleted": "Registro borrado", "Log written": "Registro escrito",
+    "Manage saved names": "Administrar nombres guardados", "Mark checked": "Marcar revisada", "Mark ready": "Marcar lista", "Material": "Material", "Material (e.g. 2x4x8 studs)": "Material (ej. montantes 2x4x8)",
+    "Material lines can't be cleared while editing is locked. Put the name back, or unlock editing to remove a line.": "No se pueden borrar materiales con la edición bloqueada. Vuelva a escribir el nombre o desbloquee la edición.",
+    "Materials": "Materiales", "Materials and tools on hand": "Materiales y herramientas listos", "Materials delivered": "Materiales entregados", "Materials not delivered": "Materiales no entregados", "Materials not delivered yet": "Materiales aún no entregados",
+    "Materials not on site": "Materiales no están en el sitio", "Media link": "Enlace de medios", "Media requested": "Medios solicitados", "Media requested, not delivered": "Medios solicitados, no entregados", "Media: what to capture": "Medios: qué capturar",
+    "Median days of notice": "Mediana de días de aviso", "Milestone": "Hito", "Milestone reached": "Hito cumplido", "Milestones": "Hitos", "Milestones at risk, dates to move": "Hitos en riesgo, fechas por mover", "Milestones saved": "Hitos guardados",
+    "Month": "Mes", "Name": "Nombre", "Name the new project, or pick an existing one.": "Nombre el proyecto nuevo o elija uno existente.",
+    "Names are grouped by the role they're entered under. Fix or remove a name within one group; the same person in another role isn't changed.": "Los nombres se agrupan por rol. Corrija o quite un nombre dentro de un grupo; la misma persona en otro rol no cambia.",
+    "Names of who was on site, including subs": "Nombres de quién estuvo en el sitio, incluidos subcontratistas", "Names you've used before show up as suggestions.": "Los nombres usados antes aparecen como sugerencias.",
+    "Needed": "Se necesita", "Needed or ordered, work starts soon": "Se necesita o pedido, el trabajo empieza pronto", "Needs CPL check": "Falta revisión del CPL", "Needs attention": "Requiere atención", "Needs check": "Falta revisión",
+    "New note": "Nota nueva", "New project name": "Nombre del proyecto nuevo", "Next": "Siguiente", "Next 7 days": "Próximos 7 días", "Next expected delivery": "Próxima entrega esperada", "No": "No",
+    "No CPC set": "Sin CPC", "No Work Orders over budget.": "Ninguna Orden de Trabajo sobre presupuesto.", "No bottlenecks.": "Sin cuellos de botella.", "No budget": "Sin presupuesto", "No budget set": "Sin presupuesto",
+    "No budgets or actuals entered yet.": "Aún no hay presupuestos ni costos reales.", "No daily log for yesterday": "No hay registro diario de ayer", "No files yet.": "Aún no hay archivos.", "No follow-ups.": "Sin seguimientos.",
+    "No injuries or near misses (or reported)": "Sin lesiones ni casi accidentes (o se reportaron)", "No inspections in the next 2 weeks.": "No hay inspecciones en las próximas 2 semanas.",
+    "No jobs have both a budget and an actual cost yet.": "Ningún trabajo tiene presupuesto y costo real todavía.", "No jobs in this project have change records yet.": "Ningún trabajo de este proyecto tiene registros de cambio.",
+    "No log for this day.": "No hay registro de este día.", "No log yet": "Aún sin registro", "No materials listed.": "No hay materiales.", "No milestones yet.": "Aún no hay hitos.", "No name set for this Work Order": "Sin nombre en esta Orden de Trabajo",
+    "No open questions.": "No hay preguntas abiertas.", "No open risks.": "No hay riesgos abiertos.", "No other items in this project yet": "Aún no hay otros trabajos en este proyecto", "No photos added": "Sin fotos",
+    "No project": "Sin proyecto", "No projects yet.": "Aún no hay proyectos.", "No review yet": "Aún sin revisión", "No subcontractor named on this job": "No hay subcontratista en este trabajo",
+    "No subcontractors scheduled this week.": "No hay subcontratistas esta semana.", "No surprise": "Sin sorpresa", "No team notes yet.": "Aún no hay notas del equipo.",
+    "No unexpected budget changes in this period.": "Sin cambios inesperados de presupuesto en este periodo.", "No unexpected date changes in this period.": "Sin cambios inesperados de fecha en este periodo.",
+    "No visits scheduled.": "No hay visitas programadas.", "No work scheduled yet": "Aún no hay trabajo programado", "None in the last 2 weeks.": "Ninguno en las últimas 2 semanas.", "None listed": "Ninguno",
+    "None open": "Ninguna abierta", "None scheduled.": "Nada programado.", "None.": "Ninguno.", "Not counted against anyone": "No cuenta contra nadie", "Not counted in the stats": "No cuenta en las estadísticas",
+    "Not marked done": "No marcado como hecho", "Not tied to anyone": "Sin relación con nadie", "Not tracked": "Sin seguimiento", "Not yet costed": "Sin costo aún", "Note added": "Nota agregada", "Note removed": "Nota quitada",
+    "Notes": "Notas", "Nothing answered recently.": "Nada respondido recientemente.", "Nothing else this week.": "Nada más esta semana.", "Nothing here now.": "Nada por ahora.", "Nothing here.": "Nada aquí.",
+    "Nothing late": "Nada atrasado", "Nothing late or slipping.": "Nada atrasado ni retrasándose.", "Nothing scheduled": "Nada programado", "Nothing scheduled for you.": "No tiene nada programado.",
+    "Nothing scheduled this day.": "Nada programado este día.", "Nothing scheduled today.": "Nada programado hoy.", "Nothing waiting for close-out.": "Nada pendiente de cierre.",
+    "Nothing waiting for your check.": "Nada pendiente de su revisión.", "Nothing waiting to be assigned in the next 3 days.": "Nada por asignar en los próximos 3 días.",
+    "Observed work (check any that apply)": "Trabajo observado (marque los que apliquen)", "Observed: Class": "Observado: Clase", "Observed: Tour": "Observado: Recorrido", "Observed: any": "Observado: cualquiera",
+    "On hold": "En pausa", "On site today": "En el sitio hoy", "Open architect question": "Pregunta abierta para el arquitecto", "Open architect questions": "Preguntas abiertas para el arquitecto",
+    "Open follow-ups from the last review carry over here.": "Los seguimientos pendientes de la última revisión pasan aquí.", "Open log": "Abrir registro", "Open media": "Abrir medios",
+    "Open milestone tracker": "Abrir seguimiento de hitos", "Open photos": "Abrir fotos", "Open questions": "Preguntas abiertas", "Open the link": "Abrir el enlace", "Open, waiting on the architect": "Abierta, esperando al arquitecto",
+    "Optional: anything noted during the check": "Opcional: lo que notó en la revisión", "Optional: what happened (e.g. drywall delivery came 3 days late)": "Opcional: qué pasó (ej. el drywall llegó 3 días tarde)",
+    "Ordered": "Pedido", "Other": "Otro", "Other notes": "Otras notas", "Outside cause (weather, owner, city, utility…)": "Causa externa (clima, dueño, ciudad, servicios…)", "Over / under": "Sobre / bajo",
+    "Owns the project on site": "Dirige el proyecto en el sitio", "Owns the project: assign Work Orders, get sites ready, check quality, manage risk.": "Dirige el proyecto: asigna Órdenes de Trabajo, prepara los sitios, revisa la calidad y maneja riesgos.",
+    "Painting": "Pintura", "Passed": "Aprobada", "Past deadline": "Pasó la fecha límite", "Paste a Google Drive link (optional)": "Pegue un enlace de Google Drive (opcional)",
+    "Paste or type the architect's answer when it comes back": "Pegue o escriba la respuesta del arquitecto cuando llegue", "Paste the Google Drive link": "Pegue el enlace de Google Drive", "Pending": "Pendiente",
+    "Percent complete": "Porcentaje completo", "Period": "Periodo", "Person": "Persona", "Photos": "Fotos", "Photos link": "Enlace de fotos", "Photos, PDFs, plans or documents up to 25 MB each.": "Fotos, PDF, planos o documentos de hasta 25 MB cada uno.",
+    "Pick a job to see every schedule or budget change saved for it. Fix a record that was entered wrong, or delete it so it no longer counts in Stats.": "Elija un trabajo para ver cada cambio de fechas o presupuesto. Corrija un registro mal ingresado o bórrelo para que no cuente en Estadísticas.",
+    "Pick a start date.": "Elija una fecha de inicio.", "Pick the inspection date.": "Elija la fecha de inspección.", "Pick the review date.": "Elija la fecha de la revisión.",
+    "Pick earlier work or an inspection in this project. You'll see a warning until it's done or passed.": "Elija un trabajo o inspección anterior de este proyecto. Verá un aviso hasta que esté hecho o aprobado.",
+    "Pick what kind of budget change this was.": "Elija qué tipo de cambio de presupuesto fue.", "Pick what kind of date change this was.": "Elija qué tipo de cambio de fecha fue.",
+    "Pick your company above to see your Work Orders.": "Elija su empresa arriba para ver sus Órdenes de Trabajo.", "Pick your name above to see your Work Orders.": "Elija su nombre arriba para ver sus Órdenes de Trabajo.",
+    "Planned": "Planeado", "Planned change": "Cambio planeado", "Planned changes": "Cambios planeados", "Planning vision": "Visión del plan", "Plumbing": "Plomería", "Plumbing final": "Final de plomería", "Plumbing rough-in": "Plomería preliminar",
+    "Possible training material from the last 2 weeks.": "Posible material de capacitación de las últimas 2 semanas.", "Preparing…": "Preparando…", "Previous": "Anterior", "Problems or delays": "Problemas o retrasos",
+    "Problems, delays, missing materials, safety issues": "Problemas, retrasos, materiales faltantes, temas de seguridad", "Progress photos taken": "Fotos de avance tomadas", "Project": "Proyecto", "Project % complete": "% completo del proyecto",
+    "Project Coordinator (CPC)": "Coordinador(a) de Proyectos (CPC)", "Project Coordinators (CPC)": "Coordinadores de Proyectos (CPC)", "Project Leader (CPL)": "Líder de Proyectos (CPL)", "Project Leaders (CPL)": "Líderes de Proyectos (CPL)",
+    "Project added": "Proyecto agregado", "Project deleted": "Proyecto borrado", "Project name": "Nombre del proyecto", "Project saved": "Proyecto guardado", "Projects": "Proyectos",
+    "Pulling the latest work items for every project.": "Trayendo los trabajos más recientes de cada proyecto.", "Punchout": "Lista final (punch)", "Put on hold": "Poner en pausa", "Qty": "Cant.",
+    "Quality checks": "Revisiones de calidad", "Quantity": "Cantidad", "Question": "Pregunta", "Questions": "Preguntas", "Questions from the field waiting on an answer.": "Preguntas del campo esperando respuesta.",
+    "Reached": "Cumplido", "Ready": "Lista", "Ready to assign": "Lista para asignar", "Reason": "Motivo", "Recent close-outs with photos": "Cierres recientes con fotos", "Recent reviews": "Revisiones recientes",
+    "Record corrected": "Registro corregido", "Record deleted": "Registro borrado", "Remove": "Quitar", "Remove follow-up": "Quitar seguimiento", "Remove material": "Quitar material", "Remove milestone": "Quitar hito",
+    "Request failed": "La solicitud falló", "Resume": "Reanudar", "Review deleted": "Revisión borrada", "Review or clear": "Revisar o borrar", "Review saved": "Revisión guardada", "Reviews": "Revisiones",
+    "Revise (on hold, late or waiting)": "Revisar (en pausa, atrasadas o esperando)", "Risks": "Riesgos", "Risks, questions for the architect or subs, site readiness": "Riesgos, preguntas para el arquitecto o subcontratistas, preparación del sitio",
+    "Roof": "Techo", "Runs the day: huddle, do the Work Orders, close them out with photos and notes.": "Dirige el día: reunión inicial, hace las Órdenes de Trabajo y las cierra con fotos y notas.",
+    "Runs this Work Order with the crew": "Dirige esta Orden de Trabajo con el equipo", "Save": "Guardar", "Save change": "Guardar cambio", "Save changes": "Guardar cambios", "Save correction": "Guardar corrección",
+    "Save log": "Guardar registro", "Save milestones": "Guardar hitos", "Save review": "Guardar revisión", "Save updates": "Guardar actualizaciones", "Saved names": "Nombres guardados", "Savings": "Ahorros",
+    "Save this job first, then anyone can add team notes and attach files.": "Guarde este trabajo primero; luego cualquiera puede agregar notas y archivos.",
+    "Say what needs fixing.": "Diga qué hay que corregir.", "Schedule change": "Cambio de fechas", "Schedule changes": "Cambios de fechas", "Schedule compression": "Compresión del calendario", "Schedule updated": "Calendario actualizado",
+    "Securing / Safety": "Asegurar / Seguridad", "Send back": "Devolver", "Send back to CTL": "Devolver al CTL", "Sent back to the CTL": "Devuelta al CTL", "Shrink panel": "Reducir panel",
+    "Site cleaned and secured": "Sitio limpio y asegurado", "Site ready": "Sitio listo", "Site ready before subs arrive": "Sitio listo antes de que lleguen los subcontratistas",
+    "Skills gaps or training to request from TWIC": "Faltas de habilidades o capacitación a pedir a TWIC", "So the team knows who added this": "Para que el equipo sepa quién lo agregó", "So the team knows who updated this": "Para que el equipo sepa quién lo actualizó",
+    "Someone": "Alguien", "Spreadsheet downloaded": "Hoja de cálculo descargada", "Start": "Empezar", "Start date": "Fecha de inicio", "Start review": "Empezar revisión", "Start-of-day huddle": "Reunión de inicio del día",
+    "Start with a project (a job site address), then add the first piece of work: what needs doing, which trade, in-house or sub, the budget, materials, deadline and whether a work order exists. Everyone you share this page with sees the same calendar.": "Empiece con un proyecto (la dirección del sitio) y agregue el primer trabajo: qué hacer, el oficio, propio o subcontratista, presupuesto, materiales y fecha límite. Todos con quienes comparta esta página ven el mismo calendario.",
+    "Stats": "Estadísticas", "Status": "Estado", "Still connecting. Try again in a moment.": "Aún conectando. Intente en un momento.",
+    "Still trying to reach the shared schedule. What you see may be incomplete or out of date.": "Aún intentando conectar. Lo que ve puede estar incompleto o desactualizado.", "Striped: on hold": "Rayado: en pausa",
+    "Sub": "Sub", "Subcontractor": "Subcontratista", "Subcontractor Work Orders in the next 7 days.": "Órdenes de Trabajo de subcontratistas en los próximos 7 días.", "Subcontractors": "Subcontratistas",
+    "Subcontractors you've used before show up as suggestions.": "Los subcontratistas usados antes aparecen como sugerencias.",
+    "Systems steward: catch drift early, keep data clean, prepare CPL reviews.": "Responsable de los sistemas: detecta desvíos temprano, mantiene los datos limpios y prepara las revisiones con el CPL.",
+    "Team Leader (CTL)": "Líder de Equipo (CTL)", "Team Leaders (CTL)": "Líderes de Equipo (CTL)", "Team notes": "Notas del equipo", "Team passcode": "Clave del equipo",
+    "Tell your CTL when you finish or find a problem": "Avise a su CTL cuando termine o encuentre un problema", "That change didn't save. Try again.": "Ese cambio no se guardó. Intente de nuevo.",
+    "That file isn't a schedule export. Pick the .json file you were sent.": "Ese archivo no es un respaldo del calendario. Elija el archivo .json que le enviaron.", "That job was deleted.": "Ese trabajo fue borrado.",
+    "That passcode didn't work. Check it with the project coordinator and try again.": "Esa clave no funcionó. Confírmela con el coordinador e intente de nuevo.",
+    "That record changed or was already removed. Check the list and try again.": "Ese registro cambió o ya fue quitado. Revise la lista e intente de nuevo.",
+    "The CPC meets each CPL at least twice a week. Each review pulls in Budget vs. Actuals by BvA code, milestones, Work Orders to generate, revise or close, and risks. Open follow-ups carry over to the next review.": "El CPC se reúne con cada CPL al menos dos veces por semana. Cada revisión trae Presupuesto vs. Real por código BvA, hitos, Órdenes de Trabajo por generar, revisar o cerrar, y riesgos. Los seguimientos pendientes pasan a la siguiente revisión.",
+    "The deadline is before the start date. Move it to the start date or later.": "La fecha límite es antes del inicio. Muévala al inicio o después.",
+    "The files uploaded but couldn't be linked to this job. Try again.": "Los archivos se subieron pero no se pudieron vincular. Intente de nuevo.", "The import stopped partway. Run it again; items already imported are skipped.": "La importación se detuvo. Hágala de nuevo; lo ya importado se omite.",
+    "The lists below show the project as it is now, not as it was on the review date.": "Las listas muestran el proyecto como está ahora, no como estaba en la fecha de la revisión.",
+    "The media link should be a full web address starting with https://, like a Google Drive share link.": "El enlace de medios debe empezar con https://, como un enlace de Google Drive.",
+    "The photos link should start with https://, like a Google Drive share link.": "El enlace de fotos debe empezar con https://, como un enlace de Google Drive.",
+    "The schedule hit its daily limit. Try again tomorrow or contact the schedule owner.": "El calendario llegó a su límite diario. Intente mañana o contacte al responsable.",
+    "The shared schedule couldn't load. Check your connection and reload the page.": "El calendario no cargó. Revise su conexión y recargue la página.", "The spreadsheet couldn't be downloaded on this device.": "La hoja no se pudo descargar en este dispositivo.",
+    "The spreadsheet tool didn't load. Check your connection and try again.": "La herramienta de hojas no cargó. Revise su conexión e intente de nuevo.", "This device": "Este dispositivo",
+    "This device isn't unlocked for editing.": "Este dispositivo no está desbloqueado para editar.", "This device isn't unlocked for editing. Tap Unlock editing and enter the team passcode.": "Este dispositivo no está desbloqueado. Toque Desbloquear edición e ingrese la clave del equipo.",
+    "This job has no change records left.": "Este trabajo ya no tiene registros de cambio.", "This month": "Este mes", "This week": "Esta semana", "This year": "Este año",
+    "This project is missing a coordinator or lead name. Add them in Projects (new jobs fill in from there) or on each job so changes are credited to the right person.": "A este proyecto le falta el nombre del CPC o CPL. Agréguelos en Proyectos o en cada trabajo para que los cambios se asignen a la persona correcta.",
+    "This update wasn't allowed. The schedule's security rules may need updating; ask the project coordinator.": "Esta actualización no fue permitida; consulte al coordinador.", "Tied to": "Relacionado con", "Tied to (choose all that apply)": "Relacionado con (marque todos los que apliquen)",
+    "Time": "Hora", "To": "A", "Today": "Hoy", "Today's Work Orders and their order": "Las Órdenes de Trabajo de hoy y su orden", "Tools and equipment stored": "Herramientas y equipo guardados", "Total hours": "Horas totales", "Totals": "Totales",
+    "Tour": "Recorrido", "Tour comments": "Comentarios del recorrido", "Tour date": "Fecha del recorrido", "Tour headcount": "Asistentes al recorrido", "Tour time": "Hora del recorrido", "Tour visitors": "Visitantes del recorrido",
+    "Trimout / Doors": "Molduras / Puertas", "Twice a week with each CPL: BvA, milestones, Work Orders to generate, revise or close, and risks.": "Dos veces por semana con cada CPL: BvA, hitos, Órdenes de Trabajo por generar, revisar o cerrar, y riesgos.",
+    "Type": "Tipo", "Type a name, press Enter": "Escriba un nombre, presione Enter", "Type a note first.": "Primero escriba una nota.", "Undo change": "Deshacer cambio", "Unexpected cost increase": "Aumento de costo inesperado",
+    "Unexpected cost increases": "Aumentos de costo inesperados", "Unexpected delay": "Retraso inesperado", "Unexpected delays": "Retrasos inesperados", "Unexpected early start": "Inicio adelantado inesperado",
+    "Unexpected early starts": "Inicios adelantados inesperados", "Unexpected savings": "Ahorro inesperado", "Unknown": "Desconocido", "Unlock editing": "Desbloquear edición", "Unnamed": "Sin nombre", "Untitled": "Sin título",
+    "Untitled project": "Proyecto sin título", "Untitled work": "Trabajo sin título", "Upcoming inspections": "Próximas inspecciones", "Update Work Order": "Actualizar Orden de Trabajo", "Updates saved": "Actualizaciones guardadas",
+    "Variance": "Diferencia", "View": "Vista", "View as": "Ver como", "View as: Everyone": "Ver como: Todos", "View log": "Ver registro", "Waiting for the CPL quality check": "Esperando la revisión de calidad del CPL",
+    "Waiting on": "Esperando", "Waiting on (can't start until done)": "Depende de (no puede empezar hasta que termine)", "Waiting on another item or inspection": "Esperando otro trabajo o inspección", "Waiting on other work": "Esperando otro trabajo",
+    "Waiting on others": "Esperando a otros", "Waiting on an answer": "Esperando respuesta", "Wear your PPE": "Use su EPP", "Weather": "Clima", "Week": "Semana", "What changed": "Qué cambió",
+    "What do you need the architect to clarify? (e.g. Header size over the new kitchen opening?)": "¿Qué necesita que aclare el arquitecto? (ej. ¿Tamaño del dintel sobre la nueva abertura de la cocina?)",
+    "What got done today": "Lo que se hizo hoy", "What kind of change?": "¿Qué tipo de cambio?", "What needs fixing": "Qué hay que corregir",
+    "What needs to be done (e.g. Frame second-floor bathroom wall)": "Qué hay que hacer (ej. Armar la pared del baño del segundo piso)", "What needs to be fixed before it can pass": "Qué hay que corregir antes de aprobar",
+    "What needs to happen": "Qué tiene que pasar", "What to capture": "Qué capturar", "What to capture (e.g. before/after photos of the sill plate, 30-second clip of flashing install)": "Qué capturar (ej. fotos antes/después de la solera, video de 30 segundos del tapajuntas)",
+    "What was completed": "Qué se completó", "What was completed, anything left open, and anything the CPL should look at": "Qué se completó, qué quedó pendiente y qué debe revisar el CPL",
+    "Where the budget is drifting and what to do about it": "Dónde se desvía el presupuesto y qué hacer", "Who": "Quién", "Who does it": "Quién lo hace", "Who does which task": "Quién hace cada tarea", "Who's coming": "Quién viene",
+    "Whose work": "Trabajo de quién", "Windows": "Ventanas", "Work Order": "Orden de Trabajo", "Work Order (what needs to be done)": "Orden de Trabajo (qué hay que hacer)", "Work Order resumed": "Orden de Trabajo reanudada",
+    "Work Order started": "Orden de Trabajo iniciada", "Work Order status": "Estado de la Orden de Trabajo", "Work Order still a draft": "Orden de Trabajo aún en borrador", "Work Orders": "Órdenes de Trabajo",
+    "Work Orders starting within 14 days": "Órdenes que empiezan en 14 días", "Work Orders to generate, revise or close": "Órdenes de Trabajo por generar, revisar o cerrar", "Work completed": "Trabajo completado",
+    "Work item deleted": "Trabajo borrado", "Work items": "Trabajos", "Work to be done": "Trabajo a realizar", "Work started or will finish later than planned": "Empezó o terminará más tarde de lo planeado",
+    "Work started or will finish sooner than planned": "Empezó o terminará antes de lo planeado", "Write at least one question for the architect, or uncheck Architect question.": "Escriba al menos una pregunta para el arquitecto o desmarque Pregunta para el arquitecto.",
+    "Write log": "Escribir registro", "Written today": "Escrito hoy", "Yes": "Sí", "Yes, delete": "Sí, borrar", "Yes, remove": "Sí, quitar",
+    "You're viewing the schedule. Open any job to add materials, tour or class details, architect questions or media. To change anything else, unlock editing with the team passcode.": "Está viendo el calendario. Abra cualquier trabajo para agregar materiales, detalles de recorrido o clase, preguntas para el arquitecto o medios. Para cambiar lo demás, desbloquee la edición con la clave del equipo.",
+    "Your Work Orders": "Sus Órdenes de Trabajo", "Your name": "Su nombre", "Your scheduled work and whether the site is ready for you.": "Su trabajo programado y si el sitio está listo para usted.",
+    "Your tasks for today and this week.": "Sus tareas de hoy y de esta semana.", "Your view": "Su vista", "(no answer yet)": "(aún sin respuesta)", "(late)": "(atrasado)",
+    "Fails": "No aprobadas", "Answer:": "Respuesta:", "Reason:": "Motivo:", "Notes:": "Notas:", "Dates:": "Fechas:", "Budget:": "Presupuesto:", "Materials:": "Materiales:", "Media:": "Medios:", "Waiting on:": "Esperando:",
+    // short phrases built into longer lines
+    "today": "hoy", "past deadline": "pasó la fecha límite", "on hold": "en pausa", "still a draft": "aún en borrador", "no budget set": "sin presupuesto", "closed with no photos": "cerrada sin fotos",
+    "delayed in the last 2 weeks": "retrasada en las últimas 2 semanas", "waiting on other work": "esperando otro trabajo", "waiting on earlier work": "esperando trabajo anterior", "materials not on site": "materiales no están en el sitio",
+    "inspection failed": "inspección no aprobada", "over budget": "sobre presupuesto", "architect question open": "pregunta abierta para el arquitecto", "finish the draft with the CPC": "terminar el borrador con el CPC",
+    "no CTL picked": "sin CTL elegido", "past its end date, still open": "pasó su fecha final, sigue abierta", "capture requested": "captura solicitada", "site ready": "sitio listo", "Site ready": "Sitio listo",
+    "No link yet": "Aún sin enlace", "late": "atrasado", "DRAFT": "BORRADOR", "CHECK": "REVISAR", "WAIT": "ESPERA", "Needs CPL check": "Falta revisión del CPL", "Review": "Revisión", "reached": "cumplido", "materials": "materiales", "architect question": "pregunta para el arquitecto", "Due by end of day": "Para el final del día"
+  };
+  // Lines built from parts (counts, names, dates).
+  const ES_N = { "Work Order": ["Orden de Trabajo", "Órdenes de Trabajo"], "work item": ["trabajo", "trabajos"], job: ["trabajo", "trabajos"], project: ["proyecto", "proyectos"], log: ["registro", "registros"],
+    review: ["revisión", "revisiones"], day: ["día", "días"], name: ["nombre", "nombres"], record: ["registro", "registros"], "change record": ["registro de cambio", "registros de cambio"], file: ["archivo", "archivos"],
+    "open follow-up": ["seguimiento pendiente", "seguimientos pendientes"], "follow-up": ["seguimiento", "seguimientos"], item: ["elemento", "elementos"], "milestone": ["hito", "hitos"], "inspection": ["inspección", "inspecciones"] };
+  const esCount = s => { const m = /^(\d+) (.+?)$/.exec(s); if (!m) return null; const n = Number(m[1]); for (const [k, [one, many]] of Object.entries(ES_N)) if (m[2] === k || m[2] === k + "s") return `${n} ${n === 1 ? one : many}`; return null; };
+  const ES_RX = [
+    [/^Last review (.+?) \((today|(\d+ days?) ago)\)$/, (m, d, w, n) => `Última revisión ${d} (${w === "today" ? "hoy" : "hace " + esCount(n)})`],
+    [/^(\d+ (?:days?)) ago$/, (m, n) => "hace " + esCount(n)],
+    [/^over by (.+)$/, (m, a) => "excede por " + a], [/^Checked by (.+)$/, (m, a) => "Revisada por " + a], [/^Assigned to (.+)$/, (m, a) => "Asignada a " + a],
+    [/^closed out by (.+)$/, (m, a) => "cerrada por " + a], [/^(\d+) of (\d+) reached$/, (m, a, b) => `${a} de ${b} cumplidos`], [/^(\d+) late$/, (m, a) => `${a} ${a === "1" ? "atrasado" : "atrasados"}`],
+    [/^See all (\d+)$/, (m, a) => `Ver los ${a}`], [/^Last updated by (.+?)(?: on (.+))?\.$/, (m, a, w) => `Última actualización por ${a}${w ? " el " + w : ""}.`], [/^Added by (.+)\.\s*$/, (m, a) => `Agregado por ${a}. `],
+    [/^(\d+) architect questions? open$/, (m, n) => `${n} ${n === "1" ? "pregunta abierta" : "preguntas abiertas"} para el arquitecto`], [/^(\d+) open of (\d+)$/, (m, a, b) => `${a} abiertas de ${b}`],
+    [/^\+ Work Order on (.+)$/, (m, d) => "+ Orden de Trabajo el " + d], [/^(.+), open day$/, (m, d) => d + ", abrir día"], [/^(\d+) work items? in view$/, (m, n) => `${n} ${n === "1" ? "trabajo" : "trabajos"} en vista`],
+    [/^(\d+) work items? active this day$/, (m, n) => `${n} ${n === "1" ? "trabajo activo" : "trabajos activos"} este día`], [/^View as: (.+)$/, (m, r) => "Ver como: " + (ES[r] || r)],
+    [/^Milestone: (.+)$/, (m, r) => "Hito: " + esSegs(r)], [/^Inspection (.+)$/, (m, r) => "Inspección " + ({ pending: "pendiente", passed: "aprobada", failed: "no aprobada" }[r] || r)],
+    [/^(\d+) files? ready to upload$/, (m, n) => `${n} ${n === "1" ? "archivo listo" : "archivos listos"} para subir`], [/^(\d+) files attached$/, (m, n) => `${n} archivos adjuntos`],
+    [/^Uploading (\d+) of (\d+): (.+)$/, (m, a, b, f) => `Subiendo ${a} de ${b}: ${f}`], [/^Imported (\d+) items?(.*)$/, (m, n, r) => `Importados: ${n}` + (r ? r.replace(/skipped (\d+) already here or unreadable\./, "omitidos $1 ya existentes o ilegibles.") : "")],
+    [/^Backup downloaded: (.+)$/, (m, r) => "Respaldo descargado: " + r.split(", ").map(x => esCount(x) || x).join(", ")], [/^Move or delete this project's (\d+) Work Orders? first\.$/, (m, n) => `Primero mueva o borre las ${n} Órdenes de Trabajo de este proyecto.`],
+    [/^Site not ready: (.+)$/, (m, r) => "Sitio no listo: " + r.split(", ").map(x => ES[x] || x).join(", ")], [/^not ready: (.+)$/, (m, r) => "no listo: " + r.split(", ").map(x => ES[x] || x).join(", ")],
+    [/^(Edit|Add|Duplicate) (Work Order|inspection)$/, (m, v, o) => ({ Edit: "Editar", Add: "Agregar", Duplicate: "Duplicar" }[v]) + " " + (o === "Work Order" ? "Orden de Trabajo" : "inspección")],
+    [/^(Review|Milestones) · (.+)$/, (m, k, r) => (k === "Review" ? "Revisión" : "Hitos") + " · " + r],
+    [/^([A-Z]{2,5}) (.+)$/, (m, c, r) => ES[r] ? c + " " + ES[r] : m[0]],
+    [/^· (.+)$/, (m, r) => "· " + esSegs(r)],
+    [/^Checks done: (\d+) of 4$/, (m, n) => `Revisiones hechas: ${n} de 4`], [/^Waiting on an answer$/, () => "Esperando respuesta"], [/^Editing as\s*$/, () => "Editando como"],
+    [/^(Close-out|Quality check|Sent back): (.+)$/s, (m, k, r) => ({ "Close-out": "Cierre", "Quality check": "Revisión de calidad", "Sent back": "Devuelta" }[k]) + ": " + r],
+    [/^(.+) suggested when typing CPCs, CPLs, CTLs and CFAs$/, (m, r) => (esCount(r) || r) + " sugeridos al escribir CPC, CPL, CTL y CFA"],
+    [/^This job has (.+) in Stats\.$/, (m, r) => `Este trabajo tiene ${esCount(r) || r} en Estadísticas.`],
+    [/^(.+) is larger than 25 MB\.(.*)$/, (m, f, r) => `${f} pesa más de 25 MB.` + (r ? " Súbalo a Google Drive y agregue el enlace en una nota." : "")]
+  ];
+  function esSegs(v) {
+    if (ES[v] != null) return ES[v];
+    const c = esCount(v); if (c) return c;
+    for (const [rx, fn] of ES_RX) { const m = rx.exec(v); if (m) return fn(...m); }
+    if (v.includes(" · ")) { const parts = v.split(" · "); const out = parts.map(esSegs); if (out.some((x, i) => x !== parts[i])) return out.join(" · "); }
+    if (/\d/.test(v) && / to /.test(v)) return v.replace(/ to /g, " al ");
+    return v;
+  }
+  function esText(v) {
+    if (!v || !/[A-Za-z]/.test(v)) return v;
+    const lead = v.match(/^\s*/)[0], trail = v.match(/\s*$/)[0], core = v.trim();
+    if (!core) return v;
+    const out = esSegs(core);
+    return out === core ? v : lead + out + trail;
+  }
+  // Translate what's on screen and anything added later. User-typed values (inputs, textareas) are never touched.
+  function startSpanish() {
+    document.documentElement.lang = "es";
+    document.title = ES["Project Coordinator Dashboard"];
+    const done = new WeakMap(); // node -> last value we wrote
+    const skip = el => el && el.closest && el.closest("textarea, script, style, [data-noes], .ntext");
+    const doText = n => {
+      if (done.get(n) === n.nodeValue) return;
+      if (skip(n.parentElement)) return;
+      const t = esText(n.nodeValue);
+      if (t !== n.nodeValue) n.nodeValue = t;
+      done.set(n, n.nodeValue);
+    };
+    const doAttrs = el => { for (const a of ["placeholder", "title", "aria-label"]) { const v = el.getAttribute && el.getAttribute(a); if (v) { const t = esText(v); if (t !== v) el.setAttribute(a, t); } } };
+    const walk = root => {
+      if (root.nodeType === 3) return doText(root);
+      if (root.nodeType !== 1 || skip(root)) return;
+      doAttrs(root);
+      const tw = document.createTreeWalker(root, NodeFilter.SHOW_TEXT | NodeFilter.SHOW_ELEMENT);
+      let n; while ((n = tw.nextNode())) { if (n.nodeType === 3) doText(n); else doAttrs(n); }
+    };
+    walk(document.body);
+    new MutationObserver(ms => {
+      for (const m of ms) {
+        if (m.type === "characterData") doText(m.target);
+        else if (m.type === "attributes") doAttrs(m.target);
+        else m.addedNodes.forEach(walk);
+      }
+    }).observe(document.body, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ["placeholder", "title", "aria-label"] });
+  }
+
+  // ---------- CPC + CPL review meetings ----------
+  const reviewsFor = pid => [...S.reviews.values()].filter(r => r.projectId === pid && validDate(r.date)).sort((a, b) => b.date.localeCompare(a.date) || (b.createdAt || "").localeCompare(a.createdAt || ""));
+  const daysSince = di => Math.round((parse(todayIso()) - parse(di)) / 86400000);
+  function reviewDue(pid) { const last = reviewsFor(pid)[0]; return !last || daysSince(last.date) >= 4; }
+  function reviewRow(p) {
+    const last = reviewsFor(p.id)[0];
+    const open = last ? (last.followups || []).filter(f => !f.done).length : 0;
+    const txt = last ? `Last review ${fmtShort(last.date)} (${daysSince(last.date) === 0 ? "today" : plural(daysSince(last.date), "day") + " ago"})${open ? ` · ${plural(open, "open follow-up")}` : ""}` : "No review yet";
+    return h("div", { class: "frow", role: "button", tabindex: "0", onclick: () => last ? openReview(p.id, last.id) : openReview(p.id) },
+      h("div", { class: "fr-main" }, h("b", { text: projLabel(p) }), h("span", { class: "hint", text: txt + (p.lead ? ` · CPL ${p.lead}` : "") })),
+      reviewDue(p.id) ? h("span", { class: "pill hold", text: "Due" }) : null,
+      S.canWrite && S.db ? h("button", { class: "btn" + (reviewDue(p.id) ? " primary" : ""), type: "button", onclick: e => { e.stopPropagation(); openReview(p.id); } }, "Start review") : null);
+  }
+  function openReviews() {
+    const projs = sortedProjects().filter(p => coordMatchProj(p.id));
+    const body = h("div", { class: "sheet-b" },
+      h("div", { class: "hint", text: "The CPC meets each CPL at least twice a week. Each review pulls in Budget vs. Actuals by BvA code, milestones, Work Orders to generate, revise or close, and risks. Open follow-ups carry over to the next review." }),
+      projs.length ? h("div", { class: "fg-list" }, projs.map(reviewRow)) : h("div", { class: "hint", text: "Add a project first." }));
+    const past = projs.flatMap(p => reviewsFor(p.id).map(r => [p, r])).sort((a, b) => b[1].date.localeCompare(a[1].date)).slice(0, 30);
+    if (past.length) body.append(h("div", { class: "section-lbl", text: "Recent reviews" }), h("div", { class: "fg-list" }, past.map(([p, r]) => h("div", { class: "frow", role: "button", tabindex: "0", onclick: () => openReview(p.id, r.id) },
+      h("div", { class: "fr-main" }, h("b", { text: `${fmtShort(r.date)} · ${projLabel(p)}` }), h("span", { class: "hint", text: [r.cpc && "CPC " + r.cpc, r.cpl && "CPL " + r.cpl, plural((r.followups || []).length, "follow-up")].filter(Boolean).join(" · ") }))))));
+    openSheet("CPC + CPL reviews", body, null, null, true);
+  }
+  // Snapshot of the project for the agenda, built from live data.
+  function reviewAgenda(pid) {
+    const today = todayIso(), in7 = iso(addDays(new Date(), 7));
+    const ts = [...S.tasks.values()].filter(t => t.projectId === pid && validDate(t.start));
+    const work = ts.filter(t => !isInsp(t));
+    const byCode = {};
+    for (const t of work) {
+      const b = numOrNull(t.budget), a = numOrNull(t.actualCost); if (b == null && a == null) continue;
+      const k = (TRADE[t.trade] || TRADE.other).label, o = byCode[k] || (byCode[k] = { b: 0, a: 0, open: 0 });
+      o.b += b || 0; if (a != null) o.a += a; else if (b != null) o.open += b;
+    }
+    const p = S.projects.get(pid) || {}, ms = milestoneStats(p);
+    return {
+      bva: Object.entries(byCode).sort((x, y) => x[0].localeCompare(y[0])),
+      ms, upcomingMs: (p.milestones || []).filter(m => !m.done && m.date && m.date >= today).sort((a, b) => a.date.localeCompare(b.date)).slice(0, 3),
+      generate: work.filter(t => t.status === "draft" || t.status === "ready"),
+      revise: work.filter(t => t.status === "hold" || (!isDone(t) && endOf(t) < today) || waitingOn(t).length && t.start <= in7),
+      close: work.filter(t => t.status === "closed" || (t.status === "progress" && endOf(t) < today)),
+      risks: [...work.filter(archOpen).map(t => [t, "architect question open"]), ...work.filter(matLate).map(t => [t, "materials not on site"]),
+        ...ts.filter(t => isInsp(t) && t.inspResult === "fail").map(t => [t, "inspection failed"]), ...work.filter(t => numOrNull(t.actualCost) != null && numOrNull(t.budget) != null && t.actualCost > t.budget).map(t => [t, "over budget"])]
+    };
+  }
+  function openReview(pid, rid) {
+    const p = S.projects.get(pid); if (!p) return;
+    const ro = !S.canWrite || !S.db;
+    const existing = rid ? S.reviews.get(rid) : null;
+    const prev = reviewsFor(pid).find(r => !existing || r.id !== existing.id && r.date <= existing.date);
+    let fups = existing ? (existing.followups || []).map(f => Object.assign({}, f))
+      : (prev ? (prev.followups || []).filter(f => !f.done).map(f => Object.assign({}, f, { carried: true })) : []);
+    const A = reviewAgenda(pid);
+    const date = h("input", { type: "date", id: "rv-date", value: existing ? existing.date : todayIso(), disabled: ro });
+    const cpc = h("input", { type: "text", id: "rv-cpc", list: "names-dl", value: existing ? existing.cpc || "" : p.coordinator || S.me || "", disabled: ro, autocomplete: "off" });
+    const cpl = h("input", { type: "text", id: "rv-cpl", list: "names-dl", value: existing ? existing.cpl || "" : p.lead || "", disabled: ro, autocomplete: "off" });
+    const area = (id, v, ph) => h("textarea", { id, rows: "3", disabled: ro, placeholder: ph }, v || "");
+    const n = existing && existing.notes || {};
+    const tBva = area("rv-bva", n.bva, "Where the budget is drifting and what to do about it");
+    const tMs = area("rv-ms", n.ms, "Milestones at risk, dates to move");
+    const tWo = area("rv-wo", n.wo, "Work Orders to generate, revise or close");
+    const tRisk = area("rv-risk", n.risk, "Risks, questions for the architect or subs, site readiness");
+    const tTrain = area("rv-train", n.train, "Skills gaps or training to request from TWIC");
+    const tOther = area("rv-other", n.other, "Anything else");
+    const list = (items, fmt) => items.length ? h("ul", { class: "hud" }, items.slice(0, 10).map(x => h("li", null, fmt(x)))) : h("div", { class: "hint", text: "None." });
+    const woLink = t => h("button", { class: "linkbtn", type: "button", onclick: () => openTaskForm(t) }, [t.title || "Untitled", PILL[effSt(t)] || "", spanLabel(t)].filter(Boolean).join(" · "));
+    const bvaTable = A.bva.length ? h("table", { class: "mini" }, h("thead", null, h("tr", null, ["BvA code", "Budget", "Actual", "Not yet costed", "Variance"].map(x => h("th", { text: x })))),
+      h("tbody", null, A.bva.map(([k, o]) => { const spentBudget = o.b - o.open, v = spentBudget - o.a; return h("tr", { class: v < 0 ? "neg" : "" }, h("td", { text: k }), h("td", { text: money(o.b) }), h("td", { text: money(o.a) }), h("td", { text: money(o.open) }), h("td", { text: (v < 0 ? "-" : "") + money(Math.abs(v)) })); })))
+      : h("div", { class: "hint", text: "No budgets or actuals entered yet." });
+    const fbox = h("div", { class: "fg-list" });
+    const drawF = () => {
+      fbox.replaceChildren(...fups.map((f, i) => {
+        const tx = h("input", { type: "text", id: `rf-t-${i}`, value: f.text || "", disabled: ro, placeholder: "What needs to happen", autocomplete: "off" });
+        const ow = h("input", { type: "text", id: `rf-o-${i}`, list: "names-dl", value: f.owner || "", disabled: ro, placeholder: "Who", autocomplete: "off" });
+        const dn = h("input", { type: "checkbox", id: `rf-d-${i}`, checked: !!f.done, disabled: ro });
+        tx.addEventListener("input", () => { f.text = tx.value; }); ow.addEventListener("input", () => { f.owner = ow.value; });
+        dn.addEventListener("change", () => { f.done = dn.checked; });
+        return h("div", { class: "mrow mile-row" }, tx, ow, h("label", { class: "check-row plain", for: `rf-d-${i}` }, dn, f.carried ? "Done (carried over)" : "Done"),
+          ro ? h("span") : h("button", { type: "button", class: "x", "aria-label": "Remove follow-up", onclick: () => { fups.splice(i, 1); drawF(); } }, "×"));
+      }));
+      if (!fups.length) fbox.append(h("div", { class: "hint", text: "No follow-ups." }));
+    };
+    drawF();
+    const sec = (title, ...kids) => h("div", { class: "fgroup" }, h("div", { class: "fg-h" }, h("h3", { text: title })), ...kids);
+    const body = h("div", { class: "sheet-b" },
+      h("div", { class: "rv3" }, field("Date", date, "rv-date"), field("Project Coordinator (CPC)", cpc, "rv-cpc"), field("Project Leader (CPL)", cpl, "rv-cpl")),
+      existing ? h("div", { class: "hint", text: "The lists below show the project as it is now, not as it was on the review date." }) : null,
+      sec("1. Budget vs. Actuals by BvA code", bvaTable, tBva),
+      sec("2. Milestones", h("div", { class: "hint", text: `${A.ms.done} of ${A.ms.all} reached` + (A.ms.late.length ? ` · ${A.ms.late.length} late` : "") }),
+        list([...A.ms.late.map(m => [m, true]), ...A.upcomingMs.map(m => [m, false])], ([m, late]) => [m.name, fmtShort(m.date), late ? "late" : ""].filter(Boolean).join(" · ")),
+        h("button", { class: "linkbtn", type: "button", onclick: () => openMilestones(pid) }, "Open milestone tracker"), tMs),
+      sec("3. Work Orders", h("div", { class: "lbl", text: "Generate or finish" }), list(A.generate, woLink),
+        h("div", { class: "lbl", text: "Revise (on hold, late or waiting)" }), list(A.revise, woLink),
+        h("div", { class: "lbl", text: "Close or check" }), list(A.close, woLink), tWo),
+      sec("4. Risks and early signals", list(A.risks, ([t, w]) => h("span", null, woLink(t), " · " + w)), tRisk),
+      sec("5. Training needs (TWIC)", tTrain),
+      sec("6. Follow-ups", h("div", { class: "hint", text: "Open follow-ups from the last review carry over here." }), fbox,
+        ro ? null : h("button", { type: "button", class: "btn madd", onclick: () => { fups.push({ id: Math.random().toString(36).slice(2, 10), text: "", owner: "", done: false }); drawF(); const f = fbox.querySelector(".mile-row:last-child input"); if (f) f.focus(); } }, "+ Add follow-up")),
+      sec("Other notes", tOther));
+    const foot = ro ? null : h("div", { class: "sheet-f" },
+      h("button", { class: "btn", type: "button", onclick: openReviews }, "All reviews"),
+      existing ? h("button", { class: "btn danger", type: "button", onclick: async () => { if (await write(() => S.db.doc("reviews/" + existing.id).delete(), "Review deleted")) openReviews(); } }, "Delete") : null,
+      h("button", { class: "btn primary", type: "button", onclick: async () => {
+        if (!validDate(date.value)) { toast("Pick the review date."); date.focus(); return; }
+        const data = { projectId: pid, date: date.value, cpc: cpc.value.trim(), cpl: cpl.value.trim(),
+          notes: { bva: tBva.value.trim(), ms: tMs.value.trim(), wo: tWo.value.trim(), risk: tRisk.value.trim(), train: tTrain.value.trim(), other: tOther.value.trim() },
+          followups: fups.map(f => ({ id: f.id || Math.random().toString(36).slice(2, 10), text: (f.text || "").trim(), owner: (f.owner || "").trim(), done: !!f.done, carried: !!f.carried })).filter(f => f.text), ...stamp() };
+        const ok = existing ? await write(() => S.db.doc("reviews/" + existing.id).update(data), "Review saved")
+          : await write(() => S.db.collection("reviews").doc().set(Object.assign(data, { createdBy: S.me || "Someone", createdAt: new Date().toISOString() })), "Review saved");
+        if (ok) closeSheet();
+      } }, "Save review"));
+    openSheet(`Review · ${projLabel(p)}`, body, foot, null, true);
+  }
+
+  // ---------- milestones ----------
+  const MILE_ICON = '<path d="M7 4.2v11.6" stroke="var(--vglyph)" stroke-width="1.6" stroke-linecap="round"/><path d="M7.6 4.6h7.2l-1.9 2.6 1.9 2.6H7.6z" fill="var(--vglyph)"/>';
+  function milestonesOn(di) {
+    const out = [];
+    for (const p of S.projects.values()) {
+      if (!coordMatchProj(p.id) || (S.project !== "all" && p.id !== S.project)) continue;
+      for (const m of Array.isArray(p.milestones) ? p.milestones : []) if (m && m.date === di) out.push([p, m]);
+    }
+    return out;
+  }
+  function milestoneDot(p, m) {
+    m = m || {};
+    const title = p ? `Milestone: ${m.name || "Untitled"} · ${projLabel(p)}${m.done ? " · reached" : ""}` : (m.done ? "Milestone reached" : "Milestone");
+    const el = h("span", Object.assign({ class: "idot vdot", title }, p ? { role: "button", tabindex: "0", "aria-label": title,
+      onclick: e => { e.stopPropagation(); if (S.suppressClick) return; openMilestones(p.id); },
+      onkeydown: e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); e.stopPropagation(); openMilestones(p.id); } } } : { "aria-hidden": "true" }));
+    el.innerHTML = `<svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="9.4" fill="${m.done ? "var(--ok)" : "var(--mile)"}"/>${MILE_ICON}</svg>`;
+    return el;
+  }
+  // Milestone tracker for one project: name, target date, reached.
+  function openMilestones(pid) {
+    const p = S.projects.get(pid); if (!p) return;
+    const ro = !S.canWrite || !S.db;
+    let list = (Array.isArray(p.milestones) ? p.milestones : []).map(m => Object.assign({}, m));
+    const rows = h("div", { class: "mrows" });
+    const draw = () => {
+      rows.replaceChildren(...list.map((m, i) => {
+        const nm = h("input", { type: "text", id: `ms-n-${i}`, value: m.name || "", placeholder: "e.g. Rough-in inspections passed", disabled: ro, autocomplete: "off" });
+        const dt = h("input", { type: "date", id: `ms-d-${i}`, value: m.date || "", disabled: ro });
+        const dn = h("input", { type: "checkbox", id: `ms-x-${i}`, checked: !!m.done, disabled: ro });
+        nm.addEventListener("input", () => { m.name = nm.value; });
+        dt.addEventListener("input", () => { m.date = dt.value; });
+        dn.addEventListener("change", () => { m.done = dn.checked; m.doneAt = dn.checked ? todayIso() : ""; });
+        return h("div", { class: "mrow mile-row" }, nm, dt,
+          h("label", { class: "check-row plain", for: `ms-x-${i}` }, dn, "Reached"),
+          ro ? h("span") : h("button", { type: "button", class: "x", "aria-label": "Remove milestone", onclick: () => { list.splice(i, 1); draw(); } }, "×"));
+      }));
+      if (!list.length) rows.append(h("div", { class: "hint", text: "No milestones yet." }));
+    };
+    draw();
+    const body = h("div", { class: "sheet-b" },
+      h("div", { class: "hint", text: "Key points the CPL and CPC track at each review: permits, rough-in inspections, insulation, drywall, finals, close-out. They show as flag dots on the calendar." }),
+      rows,
+      ro ? null : h("button", { type: "button", class: "btn madd", onclick: () => { list.push({ id: Math.random().toString(36).slice(2, 10), name: "", date: "", done: false }); draw(); const f = rows.querySelector(".mile-row:last-child input"); if (f) f.focus(); } }, "+ Add milestone"));
+    const foot = ro ? null : h("div", { class: "sheet-f" }, h("button", { class: "btn", type: "button", onclick: openProjects }, "Back to Projects"),
+      h("button", { class: "btn primary", type: "button", onclick: async () => {
+        const clean = list.map(m => ({ id: m.id || Math.random().toString(36).slice(2, 10), name: (m.name || "").trim(), date: validDate(m.date) ? m.date : "", done: !!m.done, doneAt: m.doneAt || "" })).filter(m => m.name);
+        if (await write(() => S.db.doc("projects/" + pid).update({ milestones: clean }), "Milestones saved")) closeSheet();
+      } }, "Save milestones"));
+    openSheet("Milestones · " + projLabel(p), body, foot, null);
+  }
+  const milestoneStats = p => { const ms = Array.isArray(p.milestones) ? p.milestones : []; const t = todayIso(); return { all: ms.length, done: ms.filter(m => m.done).length, late: ms.filter(m => !m.done && m.date && m.date < t), next: ms.filter(m => !m.done && m.date && m.date >= t).sort((a, b) => a.date.localeCompare(b.date))[0] }; };
+
   // ---------- projects ----------
   function openProjects() {
     const draw = (keepFocus) => {
@@ -2505,15 +3253,17 @@ button { cursor: pointer; }
       namesList();
       const rows = sortedProjects().map(p => {
         const nm = h("input", { type: "text", id: "pn-" + p.id, value: p.name || "", disabled: ro, autocomplete: "off" });
+        const jn = h("input", { type: "text", id: "pj-" + p.id, value: p.jobNumber || "", disabled: ro, placeholder: "e.g. 2026-014", autocomplete: "off" });
         const ad = h("input", { type: "text", id: "pa-" + p.id, value: p.address || "", disabled: ro, placeholder: "Address", autocomplete: "off" });
-        const pc = h("input", { type: "text", id: "pc-" + p.id, list: "names-dl", value: p.coordinator || "", disabled: ro, placeholder: "Manages the calendar", autocomplete: "off" });
-        const pl = h("input", { type: "text", id: "pl-" + p.id, list: "names-dl", value: p.lead || "", disabled: ro, placeholder: "Runs the job on site", autocomplete: "off" });
+        const pc = h("input", { type: "text", id: "pc-" + p.id, list: "names-dl", value: p.coordinator || "", disabled: ro, placeholder: "Keeps the systems and Work Orders", autocomplete: "off" });
+        const pl = h("input", { type: "text", id: "pl-" + p.id, list: "names-dl", value: p.lead || "", disabled: ro, placeholder: "Owns the project on site", autocomplete: "off" });
+        const ms = milestoneStats(p);
         const actions = h("div", { class: "proj-actions" });
         const n = counts[p.id] || 0;
         if (!ro) {
           const del = h("button", { class: "btn danger", type: "button" }, "Delete");
           del.addEventListener("click", () => {
-            if (n) { toast(`Move or delete this project's ${n} work item${n === 1 ? "" : "s"} first.`); return; }
+            if (n) { toast(`Move or delete this project's ${n} Work Order${n === 1 ? "" : "s"} first.`); return; }
             actions.replaceChildren(h("span", { class: "hint", text: "Delete this project?" }),
               h("button", { class: "btn danger solid", type: "button", onclick: () => write(() => S.db.doc("projects/" + p.id).delete(), "Project deleted") }, "Yes, delete"),
               h("button", { class: "btn", type: "button", onclick: () => draw() }, "Keep"));
@@ -2521,27 +3271,29 @@ button { cursor: pointer; }
           actions.append(
             h("button", { class: "btn", type: "button", onclick: () => {
               const v = nm.value.trim(); if (!v) { toast("A project needs a name."); return; }
-              write(() => S.db.doc("projects/" + p.id).update({ name: v, address: ad.value.trim(), coordinator: pc.value.trim(), lead: pl.value.trim() }), "Project saved");
+              write(() => S.db.doc("projects/" + p.id).update({ name: v, jobNumber: jn.value.trim(), address: ad.value.trim(), coordinator: pc.value.trim(), lead: pl.value.trim() }), "Project saved");
             } }, "Save"), del);
         }
-        actions.append(h("span", { class: "hint", text: `${n} work item${n === 1 ? "" : "s"}` }));
-        return h("div", { class: "proj" }, field("Name", nm, "pn-" + p.id), field("Address", ad, "pa-" + p.id),
-          h("div", { class: "row2" }, field("Project coordinator", pc, "pc-" + p.id), field("Project lead", pl, "pl-" + p.id)), actions);
+        actions.append(h("button", { class: "btn", type: "button", onclick: () => openMilestones(p.id) }, ms.all ? `Milestones (${ms.done} of ${ms.all})` : "Milestones"),
+          h("span", { class: "hint", text: `${n} Work Order${n === 1 ? "" : "s"}` + (ms.late.length ? ` · ${ms.late.length} milestone${ms.late.length === 1 ? "" : "s"} late` : "") }));
+        return h("div", { class: "proj" }, h("div", { class: "row2" }, field("Name", nm, "pn-" + p.id), field("Job number", jn, "pj-" + p.id)), field("Address", ad, "pa-" + p.id),
+          h("div", { class: "row2" }, field("Project Coordinator (CPC)", pc, "pc-" + p.id), field("Project Leader (CPL)", pl, "pl-" + p.id)), actions);
       });
       const body = h("div", { class: "sheet-b" },
-        h("div", { class: "hint", text: "Each project is a job site. Every work item belongs to one project, and the filter at the top shows one site or all of them." }),
+        h("div", { class: "hint", text: "Each project is a job site with its own job number, CPC, CPL and milestones. Every Work Order belongs to one project." }),
         rows.length ? h("div", { class: "list" }, rows) : h("div", { class: "hint", text: "No projects yet." }));
       if (!ro) {
         const nn = h("input", { type: "text", id: "np-name", placeholder: "e.g. 1838 Westwood Ave", autocomplete: "off" });
-        const nc = h("input", { type: "text", id: "np-coord", list: "names-dl", placeholder: "Manages the calendar", autocomplete: "off" });
-        const nl = h("input", { type: "text", id: "np-lead", list: "names-dl", placeholder: "Runs the job on site", autocomplete: "off" });
+        const nj = h("input", { type: "text", id: "np-job", placeholder: "e.g. 2026-014", autocomplete: "off" });
+        const nc = h("input", { type: "text", id: "np-coord", list: "names-dl", placeholder: "Keeps the systems and Work Orders", autocomplete: "off" });
+        const nl = h("input", { type: "text", id: "np-lead", list: "names-dl", placeholder: "Owns the project on site", autocomplete: "off" });
         const na = h("input", { type: "text", id: "np-addr", placeholder: "Address (optional)", autocomplete: "off" });
         body.append(h("div", { class: "section-lbl", text: "Add a project" }),
-          h("div", { class: "newproj" }, field("Project name", nn, "np-name"), field("Address", na, "np-addr"),
-            h("div", { class: "row2" }, field("Project coordinator", nc, "np-coord"), field("Project lead", nl, "np-lead")),
+          h("div", { class: "newproj" }, h("div", { class: "row2" }, field("Project name", nn, "np-name"), field("Job number", nj, "np-job")), field("Address", na, "np-addr"),
+            h("div", { class: "row2" }, field("Project Coordinator (CPC)", nc, "np-coord"), field("Project Leader (CPL)", nl, "np-lead")),
             h("div", null, h("button", { class: "btn primary", type: "button", onclick: () => {
               const v = nn.value.trim(); if (!v) { toast("Give the project a name."); nn.focus(); return; }
-              write(() => S.db.collection("projects").doc().set({ name: v, address: na.value.trim(), coordinator: nc.value.trim(), lead: nl.value.trim(), createdBy: S.me || "Someone", createdAt: new Date().toISOString() }), "Project added");
+              write(() => S.db.collection("projects").doc().set({ name: v, jobNumber: nj.value.trim(), address: na.value.trim(), coordinator: nc.value.trim(), lead: nl.value.trim(), milestones: [], createdBy: S.me || "Someone", createdAt: new Date().toISOString() }), "Project added");
             } }, "Add project"))));
       }
       if (!ro) {
@@ -2550,12 +3302,12 @@ button { cursor: pointer; }
         fi.addEventListener("change", () => { if (fi.files[0]) importFile(fi.files[0], out); });
         body.append(h("div", { class: "section-lbl", text: "Full backup" }),
           h("div", { class: "proj-actions" }, h("button", { class: "btn", type: "button", onclick: downloadBackup }, "Download full backup (.json)"),
-            h("span", { class: "hint", text: "Every project, job and daily log, for safekeeping or moving to another copy of the schedule." })));
+            h("span", { class: "hint", text: "Every project, Work Order, daily log and review, for safekeeping or moving to another copy." })));
         body.append(h("div", { class: "section-lbl", text: "Import" }),
-          h("div", { class: "import-box" }, h("span", { class: "hint", text: "Bring in projects and work from a schedule export file (.json). Items already in the schedule are skipped." }), fi, out));
+          h("div", { class: "import-box" }, h("span", { class: "hint", text: "Bring in projects and Work Orders from a backup file (.json). Items already here are skipped." }), fi, out));
         body.append(h("div", { class: "section-lbl", text: "Saved names" }),
           h("div", { class: "proj-actions" }, h("button", { class: "btn", type: "button", onclick: openNames }, "Manage saved names"),
-            h("span", { class: "hint", text: `${plural(knownNames().length, "name")} suggested when typing workers and leads` })));
+            h("span", { class: "hint", text: `${plural(knownNames().length, "name")} suggested when typing CPCs, CPLs, CTLs and CFAs` })));
         body.append(h("div", { class: "section-lbl", text: "This device" }),
           h("div", null, h("button", { class: "btn", type: "button", onclick: lockDevice }, "Lock editing on this device")));
       }
@@ -2567,6 +3319,10 @@ button { cursor: pointer; }
   // ---------- events ----------
   $("btn-add").addEventListener("click", () => openTaskForm(null, {}));
   $("btn-projects").addEventListener("click", openProjects);
+  $("btn-reviews").addEventListener("click", openReviews);
+  $("btn-lang").textContent = LANG === "es" ? "English" : "Español";
+  $("btn-lang").setAttribute("lang", LANG === "es" ? "en" : "es");
+  $("btn-lang").addEventListener("click", () => { store("lang", LANG === "es" ? "en" : "es"); location.reload(); });
   $("btn-stats").addEventListener("click", openStats);
   $("keybox").open = recall("key", "closed") === "open";
   $("keybox").addEventListener("toggle", () => store("key", $("keybox").open ? "open" : "closed"));
@@ -2582,6 +3338,8 @@ button { cursor: pointer; }
   $("f-coord").addEventListener("change", e => { S.coord = e.target.value; store("coord", S.coord); if (S.project !== "all" && !coordMatchProj(S.project)) { S.project = "all"; store("project", "all"); } renderAll(); });
   $("f-trade").addEventListener("change", e => { S.trade = e.target.value; store("trade", S.trade); renderAll(); });
   $("f-flag").addEventListener("change", e => { S.flag = e.target.value; store("flag", S.flag); renderAll(); });
+  $("f-role").addEventListener("change", e => { S.role = e.target.value; store("role", S.role); S.rolePerson = ""; store("rolePerson", ""); renderAll(); });
+  $("f-person").addEventListener("change", e => { S.rolePerson = e.target.value; store("rolePerson", S.rolePerson); renderAll(); });
   $("v-month").addEventListener("click", () => { S.view = "month"; store("view", "month"); renderAll(); });
   $("v-week").addEventListener("click", () => {
     S.view = "week"; store("view", "week");
@@ -2597,6 +3355,7 @@ button { cursor: pointer; }
 
   // ---------- boot ----------
   renderAll();
+  if (LANG === "es") startSpanish();
   (() => {
     const db = makeStore();
     S.db = db;
@@ -2607,13 +3366,15 @@ button { cursor: pointer; }
     const apply = col => snap => {
       const m = new Map(snap.docs.map(d => [d.id, Object.assign({ id: d.id }, d.data())]));
       if (col === "projects") { S.projects = m; S.loadedP = true; }
-      else if (col === "tasks") { S.tasks = m; S.loadedT = true; }
+      else if (col === "tasks") { m.forEach(normalizeTask); S.tasks = m; S.loadedT = true; }
+      else if (col === "reviews") { S.reviews = m; }
       else { S.logs = m; S.loadedL = true; }
       renderAll();
     };
     db.collection("projects").onSnapshot(apply("projects"));
     db.collection("tasks").onSnapshot(apply("tasks"));
     db.collection("logs").onSnapshot(apply("logs"));
+    db.collection("reviews").onSnapshot(apply("reviews"));
     // Show the copy saved on this device right away, then fetch what changed.
     if (db.loadCache()) db.emitAll(true);
     S.ready = true; renderAll();

@@ -1,16 +1,16 @@
-// Job Site Schedule API (Cloudflare Pages Functions)
+// Project Coordinator Dashboard API (called by cloudflare/worker.js for /api/*)
 //
-// Bindings (set in Cloudflare Pages > Settings > Bindings):
+// Bindings (declared in wrangler.jsonc at the repo root):
 //   DB     -> D1 database
 //   FILES  -> R2 bucket
-// Environment variable (Settings > Variables and Secrets, type "Secret"):
+// Secret (Worker > Settings > Variables and Secrets, type "Secret"):
 //   TEAM_PASSCODE -> the team passcode for editing
 //
-// Data model: every record is a JSON document in one of three collections
-// (projects, tasks, logs). Devices that unlock with the passcode can change
+// Data model: every record is a JSON document in one of four collections
+// (projects, tasks, logs, reviews). Devices that unlock with the passcode can change
 // anything. Locked devices may only add to a few sections of an existing job.
 
-const COLLECTIONS = new Set(["projects", "tasks", "logs"]);
+const COLLECTIONS = new Set(["projects", "tasks", "logs", "reviews"]);
 const ID_RE = /^[A-Za-z0-9_-]{1,100}$/;
 const MAX_FILE = 25 * 1024 * 1024; // 25 MB per attachment
 const MAX_DOC = 900 * 1024;        // keep each record well under D1 limits

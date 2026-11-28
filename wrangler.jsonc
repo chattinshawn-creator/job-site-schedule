@@ -1,0 +1,28 @@
+// Cloudflare settings for the Project Coordinator Dashboard (Worker: job-site-schedule).
+// Cloudflare reads this file when it deploys with `npx wrangler deploy`.
+// The team passcode is NOT stored here. Add it in the Cloudflare dashboard:
+// Workers & Pages > job-site-schedule > Settings > Variables and Secrets > Secret named TEAM_PASSCODE.
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "job-site-schedule",
+  "main": "cloudflare/worker.js",
+  "compatibility_date": "2025-09-01",
+  "assets": {
+    "directory": "cloudflare/public",
+    "binding": "ASSETS"
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "job-site-schedule",
+      "database_id": "d84b7553-cd25-44a6-9f0e-87931ed95433"
+    }
+  ],
+  "r2_buckets": [
+    {
+      "binding": "FILES",
+      "bucket_name": "job-site-schedule-files"
+    }
+  ],
+  "observability": { "enabled": true }
+}

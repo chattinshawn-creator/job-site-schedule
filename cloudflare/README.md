@@ -1,7 +1,7 @@
 # Project Coordinator Dashboard on Cloudflare
 
 This is the Cloudflare version of the dashboard. It runs as the Worker named
-`job-site-schedule`.
+`job-site-schedule` at https://schedule.afsbuilds.app (set in `wrangler.jsonc`).
 
 - `public/index.html` is the page.
 - `worker.js` sends `/api/*` requests to `api.js` and serves the page for everything else.

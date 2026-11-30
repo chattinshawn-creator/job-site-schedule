@@ -1644,31 +1644,37 @@ table.mini tr.neg td:last-child { color: var(--danger); font-weight: 700; }
 
   // ---------- import ----------
   async function importFile(file, out) {
-    out.textContent = "";
+    out.replaceChildren();
+    const say = t => { out.textContent = t; };
     let j;
-    try { j = JSON.parse(await file.text()); } catch (e) { out.textContent = "That file isn't a schedule export. Pick the .json file you were sent."; return; }
+    try { j = JSON.parse(await file.text()); } catch (e) { say("That file isn't a schedule export. Pick the .json file you were sent."); return; }
     const groups = [["projects", j.projects], ["tasks", j.tasks], ["logs", j.logs], ["reviews", j.reviews]];
     let n = 0, skipped = 0, bad = 0;
+    const failed = [];
     try {
       // Compare against what's on the server right now, not this device's saved copy.
-      out.textContent = "Checking what's already in the shared schedule…";
+      say("Checking what's already in the shared schedule…");
       if (S.db.resync) await S.db.resync();
-      out.textContent = "Importing…";
-      let batch = S.db.batch(), inBatch = 0;
-      for (const [col, rows] of groups) {
-        for (const r of (Array.isArray(rows) ? rows : [])) {
-          if (!r || typeof r.id !== "string" || !/^[A-Za-z0-9_-]{1,100}$/.test(r.id) || !r.data || typeof r.data !== "object") { bad++; continue; }
-          if (S[col].has(r.id)) { skipped++; continue; }
-          batch.set(S.db.collection(col).doc(r.id), r.data); n++; inBatch++;
-          if (inBatch >= 400) { await batch.commit(); batch = S.db.batch(); inBatch = 0; }
-        }
-      }
-      if (inBatch) await batch.commit();
-      out.textContent = `Imported ${n} item${n === 1 ? "" : "s"}.` + (skipped ? ` ${skipped} were already in the schedule.` : "") + (bad ? ` ${bad} couldn't be read.` : "");
-      toast("Import finished");
-    } catch (e) {
-      out.textContent = e && e.code === "permission-denied" ? "This device isn't unlocked for editing." : "The import stopped partway. Run it again; items already imported are skipped.";
+    } catch (e) { say("Couldn't reach the shared schedule: " + ((e && e.message) || "unknown problem") + " Try again."); return; }
+    const todo = [];
+    for (const [col, rows] of groups) for (const r of (Array.isArray(rows) ? rows : [])) {
+      if (!r || typeof r.id !== "string" || !/^[A-Za-z0-9_-]{1,100}$/.test(r.id) || !r.data || typeof r.data !== "object" || Array.isArray(r.data)) { bad++; continue; }
+      if (S[col].has(r.id)) { skipped++; continue; }
+      todo.push([col, r]);
     }
+    // One item at a time, so a single problem item doesn't stop the rest.
+    for (let i = 0; i < todo.length; i++) {
+      const [col, r] = todo[i];
+      say(`Importing ${i + 1} of ${todo.length}…`);
+      try { await S.db.collection(col).doc(r.id).set(col === "tasks" ? normalizeTask(Object.assign({}, r.data)) : r.data); n++; }
+      catch (e) {
+        if (e && e.code === "permission-denied") { say("This device isn't unlocked for editing. Unlock editing and try again."); return; }
+        failed.push(`${r.data.title || r.data.name || r.data.date || r.id}: ${(e && (e.message || e.code)) || "unknown problem"}`);
+      }
+    }
+    say(`Imported ${n} item${n === 1 ? "" : "s"}.` + (skipped ? ` ${skipped} were already in the schedule.` : "") + (bad ? ` ${bad} couldn't be read.` : "") + (failed.length ? ` ${failed.length} didn't save:` : ""));
+    if (failed.length) out.append(h("ul", { class: "hud" }, failed.map(f => h("li", { text: f }))));
+    toast(failed.length ? "Import finished with problems" : "Import finished");
   }
 
   // ---------- daily logs ----------
@@ -2891,7 +2897,7 @@ table.mini tr.neg td:last-child { color: var(--danger); font-weight: 700; }
     "Fill in when done": "Llenar al terminar", "Filter by BvA code": "Filtrar por código BvA", "Filter by CPC": "Filtrar por CPC", "Filter by observed or media": "Filtrar por observado o medios", "Filter by project": "Filtrar por proyecto",
     "Fix": "Corregir", "Fix spelling": "Corregir ortografía", "Flooring": "Pisos", "Framing": "Estructura", "From": "De", "Full backup": "Respaldo completo", "Generate or finish": "Generar o terminar",
     "Give the project a name.": "Póngale un nombre al proyecto.", "HVAC final": "Final de HVAC", "HVAC rough-in": "HVAC preliminar", "Half of jobs had more": "La mitad de los trabajos tuvo más",
-    "Hazards, PPE and lead-safe practices": "Peligros, EPP y prácticas seguras con plomo", "Headcount": "Asistentes", "Import": "Importar", "Import finished": "Importación terminada", "Import this file": "Importar este archivo", "Importing…": "Importando…", "Ready. Click Import this file.": "Listo. Haga clic en Importar este archivo.", "Checking what's already in the shared schedule…": "Revisando lo que ya está en el calendario…", "Pick a backup file (.json), then click Import this file. Items already in the schedule are skipped.": "Elija un respaldo (.json) y haga clic en Importar este archivo. Lo que ya está en el calendario se omite.", "In progress": "En curso",
+    "Hazards, PPE and lead-safe practices": "Peligros, EPP y prácticas seguras con plomo", "Headcount": "Asistentes", "Import": "Importar", "Import finished": "Importación terminada", "Import this file": "Importar este archivo", "Importing…": "Importando…", "Import finished with problems": "Importación terminada con problemas", "Ready. Click Import this file.": "Listo. Haga clic en Importar este archivo.", "Checking what's already in the shared schedule…": "Revisando lo que ya está en el calendario…", "Pick a backup file (.json), then click Import this file. Items already in the schedule are skipped.": "Elija un respaldo (.json) y haga clic en Importar este archivo. Lo que ya está en el calendario se omite.", "In progress": "En curso",
     "In-house": "Equipo propio", "In-house / Sub": "Propio / Sub", "In-house or sub": "Propio o subcontratista", "Increases": "Aumentos", "Inspection": "Inspección", "Inspection date": "Fecha de inspección",
     "Inspection pending": "Inspección pendiente", "Inspection passed": "Inspección aprobada", "Inspection failed": "Inspección no aprobada", "Inspection result": "Resultado de la inspección", "Inspection type": "Tipo de inspección",
     "Inspections for your work": "Inspecciones de su trabajo", "Insulation": "Aislamiento", "Insulation / Air Seal": "Aislamiento / Sellado de aire", "Interior Cleaning": "Limpieza interior", "Interior Masonry / Waterproofing": "Mampostería interior / Impermeabilización",

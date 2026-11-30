@@ -784,7 +784,8 @@ table.mini tr.neg td:last-child { color: var(--danger); font-weight: 700; }
       if (e && e.code === "permission-denied") { S.canWrite = false; renderAll(); toast("This device isn't unlocked for editing. Tap Unlock editing and enter the team passcode."); }
       else if (e && e.code === "resource-exhausted") toast("The schedule hit its daily limit. Try again tomorrow or contact the schedule owner.");
       else if (e && e.code === "unavailable") toast("Couldn't reach the schedule. Check your connection and try again.");
-      else toast("That change didn't save. Try again.");
+      else if (e && e.code === "not-found") { toast("That item isn't in the shared schedule anymore. Reloading the latest copy."); if (S.db && S.db.resync) S.db.resync(); }
+      else toast((e && e.message ? e.message + " " : "") + "That change didn't save.");
       return false;
     }
   }
@@ -1396,14 +1397,14 @@ table.mini tr.neg td:last-child { color: var(--danger); font-weight: 700; }
   function makeStore() {
     const data = Object.fromEntries(COLS.map(c => [c, new Map()]));
     const listeners = Object.fromEntries(COLS.map(c => [c, []]));
-    let since = 0, syncing = null, synced = false;
+    let since = 0, syncing = null, synced = false, dbid = "";
     const clone = v => JSON.parse(JSON.stringify(v));
     const emit = (col, fromCache) => {
       const snap = { docs: [...data[col].entries()].map(([id, v]) => ({ id, data: () => v })), metadata: { fromCache } };
       listeners[col].forEach(l => { try { l.fn(snap); } catch (e) { console.error(e); } });
     };
     const saveCache = () => {
-      try { localStorage.setItem("jss:cache", JSON.stringify({ since, projects: [...data.projects], tasks: [...data.tasks], logs: [...data.logs] })); }
+      try { localStorage.setItem("jss:cache", JSON.stringify(Object.assign({ since, dbid }, Object.fromEntries(COLS.map(k => [k, [...data[k]]]))))); }
       catch (e) { try { localStorage.removeItem("jss:cache"); } catch (e2) {} }
     };
     function loadCache() {
@@ -1411,7 +1412,9 @@ table.mini tr.neg td:last-child { color: var(--danger); font-weight: 700; }
         const c = JSON.parse(localStorage.getItem("jss:cache") || "null");
         if (!c || !c.since) return false;
         for (const k of COLS) data[k] = new Map(c[k] || []);
-        since = c.since;
+        since = c.since; dbid = c.dbid || "";
+        // Copies saved before every collection was cached are refreshed in full.
+        if (!c.dbid || COLS.some(k => !Array.isArray(c[k]))) since = 0;
         return true;
       } catch (e) { return false; }
     }
@@ -1419,8 +1422,14 @@ table.mini tr.neg td:last-child { color: var(--danger); font-weight: 700; }
       if (syncing) return syncing;
       syncing = (async () => {
         // Ask a little further back than the last check so writes that landed at the same moment aren't missed.
-        const r = await apiCall("sync?since=" + Math.max(0, since - 5000));
-        const touched = new Set(synced ? [] : COLS);
+        let r = await apiCall("sync?since=" + Math.max(0, since - 5000)), reset = false;
+        // A different database than the one this device saved: throw the old copy away and load everything fresh.
+        if (r.db && r.db !== dbid) {
+          for (const k of COLS) data[k] = new Map();
+          if (since) r = await apiCall("sync?since=0");
+          dbid = r.db; reset = true;
+        }
+        const touched = new Set(synced && !reset ? [] : COLS);
         for (const d of r.docs) {
           const m = data[d.col]; if (!m) continue;
           if (d.deleted) { if (m.delete(d.id)) touched.add(d.col); }
@@ -1458,6 +1467,7 @@ table.mini tr.neg td:last-child { color: var(--danger); font-weight: 700; }
     });
     return {
       loadCache, sync, emitAll: fc => COLS.forEach(c => emit(c, fc)),
+      resync: () => { since = 0; dbid = ""; return sync(); },
       doc: path => { const [c, i] = path.split("/"); return docRef(c, i); },
       collection: c => ({
         doc: id => docRef(c, id || newId()),

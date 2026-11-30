@@ -33,13 +33,19 @@ const APPEND_ONLY = ["noteLog", "attachments"];
 const NO_UNCHECK = ["obsTour", "obsRequity", "media", "archQ"];
 
 let schemaReady = false;
+let dbId = "";
 async function ensureSchema(db) {
   if (schemaReady) return;
   await db.batch([
     db.prepare("CREATE TABLE IF NOT EXISTS docs (col TEXT NOT NULL, id TEXT NOT NULL, data TEXT NOT NULL, updated_at INTEGER NOT NULL, deleted INTEGER NOT NULL DEFAULT 0, PRIMARY KEY (col, id))"),
     db.prepare("CREATE INDEX IF NOT EXISTS docs_updated ON docs (updated_at)"),
-    db.prepare("CREATE TABLE IF NOT EXISTS editors (token TEXT PRIMARY KEY, name TEXT, created_at INTEGER NOT NULL)")
+    db.prepare("CREATE TABLE IF NOT EXISTS editors (token TEXT PRIMARY KEY, name TEXT, created_at INTEGER NOT NULL)"),
+    // A random id for this database, so devices can tell when they're talking to a different one and drop their saved copy.
+    db.prepare("CREATE TABLE IF NOT EXISTS meta (k TEXT PRIMARY KEY, v TEXT NOT NULL)"),
+    db.prepare("INSERT OR IGNORE INTO meta (k, v) VALUES ('dbid', ?)").bind(crypto.randomUUID())
   ]);
+  const row = await db.prepare("SELECT v FROM meta WHERE k = 'dbid'").first();
+  dbId = row ? row.v : "";
   schemaReady = true;
 }
 
@@ -80,7 +86,7 @@ async function handleSync(url, db) {
   const now = Date.now();
   const rows = await db.prepare("SELECT col, id, data, deleted, updated_at FROM docs WHERE updated_at > ? ORDER BY updated_at").bind(since).all();
   const docs = (rows.results || []).map(r => ({ col: r.col, id: r.id, deleted: !!r.deleted, data: r.deleted ? null : JSON.parse(r.data) }));
-  return json({ now, docs });
+  return json({ now, db: dbId, docs });
 }
 
 async function handleWrite(request, db) {

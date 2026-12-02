@@ -44,6 +44,8 @@ async function ensureSchema(db) {
     db.prepare("CREATE TABLE IF NOT EXISTS meta (k TEXT PRIMARY KEY, v TEXT NOT NULL)"),
     db.prepare("INSERT OR IGNORE INTO meta (k, v) VALUES ('dbid', ?)").bind(crypto.randomUUID())
   ]);
+  // Saves rely on (col, id) being unique. A docs table made some other way may lack that, so try to add it.
+  try { await db.prepare("CREATE UNIQUE INDEX IF NOT EXISTS docs_col_id ON docs (col, id)").run(); } catch (e) { console.error("unique index", e && e.message); }
   const row = await db.prepare("SELECT v FROM meta WHERE k = 'dbid'").first();
   dbId = row ? row.v : "";
   schemaReady = true;
@@ -207,6 +209,11 @@ export async function onRequest(context) {
   try {
     await ensureSchema(db);
     if (path === "sync" && request.method === "GET") return await handleSync(url, db);
+    // Shows how the database tables are set up (no data), to help track down problems.
+    if (path === "health" && request.method === "GET") {
+      const t = await db.prepare("SELECT type, name, sql FROM sqlite_master WHERE name NOT LIKE 'sqlite_%' AND name NOT LIKE '_cf_%' ORDER BY name").all();
+      return json({ ok: true, files: !!env.FILES, passcode: !!env.TEAM_PASSCODE, tables: t.results });
+    }
     if (path === "write" && request.method === "POST") return await handleWrite(request, db);
     if (path === "me" && request.method === "GET") {
       const ed = await editorFor(request, db);
@@ -222,6 +229,9 @@ export async function onRequest(context) {
     if (path.startsWith("files/") && (request.method === "GET" || request.method === "DELETE")) return await handleFile(request, path.slice(6), env, db);
     return fail(404, "not-found", "Unknown address.");
   } catch (e) {
-    return fail(500, "server-error", "Something went wrong on the server. Try again.");
+    console.error("api error", path, e && e.stack || e);
+    schemaReady = false;
+    const why = String((e && e.message) || e || "").replace(/\s+/g, " ").slice(0, 300);
+    return fail(500, "server-error", "Something went wrong on the server" + (why ? ` (${why})` : "") + ". Try again.");
   }
 }

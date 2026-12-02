@@ -34,8 +34,32 @@ const NO_UNCHECK = ["obsTour", "obsRequity", "media", "archQ"];
 
 let schemaReady = false;
 let dbId = "";
+// A docs table created earlier with a different layout (columns "collection" and text times, no "deleted")
+// is renamed to docs_legacy and its rows are copied into the layout this server uses. Nothing is thrown away.
+async function migrateLegacyDocs(db) {
+  const cols = (await db.prepare("PRAGMA table_info(docs)").all()).results || [];
+  if (!cols.length) return;
+  const names = new Set(cols.map(c => c.name));
+  if (names.has("col") && names.has("deleted")) return;
+  const colName = names.has("collection") ? "collection" : names.has("col") ? "col" : null;
+  await db.batch([
+    db.prepare("DROP INDEX IF EXISTS docs_updated"),
+    db.prepare("DROP INDEX IF EXISTS docs_col_id"),
+    db.prepare("ALTER TABLE docs RENAME TO docs_legacy")
+  ]);
+  await db.prepare("CREATE TABLE IF NOT EXISTS docs (col TEXT NOT NULL, id TEXT NOT NULL, data TEXT NOT NULL, updated_at INTEGER NOT NULL, deleted INTEGER NOT NULL DEFAULT 0, PRIMARY KEY (col, id))").run();
+  if (!colName || !names.has("id") || !names.has("data")) return;
+  const rows = (await db.prepare(`SELECT ${colName} AS col, id, data${names.has("updated_at") ? ", updated_at" : ""} FROM docs_legacy`).all()).results || [];
+  const now = Date.now();
+  const toMs = v => { if (typeof v === "number") return v < 1e12 ? v * 1000 : v; const n = Number(v); if (Number.isFinite(n) && String(v).trim() !== "") return n < 1e12 ? n * 1000 : n; const t = Date.parse(v); return Number.isFinite(t) ? t : now; };
+  const stmts = rows.filter(r => r.col && r.id && typeof r.data === "string").map(r =>
+    db.prepare("INSERT OR IGNORE INTO docs (col, id, data, updated_at, deleted) VALUES (?, ?, ?, ?, 0)").bind(String(r.col), String(r.id), r.data, toMs(r.updated_at)));
+  for (let i = 0; i < stmts.length; i += 50) await db.batch(stmts.slice(i, i + 50));
+}
+
 async function ensureSchema(db) {
   if (schemaReady) return;
+  await migrateLegacyDocs(db);
   await db.batch([
     db.prepare("CREATE TABLE IF NOT EXISTS docs (col TEXT NOT NULL, id TEXT NOT NULL, data TEXT NOT NULL, updated_at INTEGER NOT NULL, deleted INTEGER NOT NULL DEFAULT 0, PRIMARY KEY (col, id))"),
     db.prepare("CREATE INDEX IF NOT EXISTS docs_updated ON docs (updated_at)"),
